@@ -434,9 +434,12 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font:13px var
   document.getElementById('links').addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
 
   const GC='https://m3wiya.goatcounter.com';
-  fetch(GC+'/counter//.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
-    if(d&&d.count){document.getElementById('visn').textContent=String(d.count);document.getElementById('vis').hidden=false}
-  }).catch(()=>{});
+  const get=p=>fetch(GC+'/counter/'+p+'.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status));
+  const show=d=>{if(!d||!d.count)return Promise.reject();document.getElementById('visn').textContent=String(d.count);document.getElementById('vis').hidden=false};
+  const load=()=>get('TOTAL').then(show).catch(()=>get('/').then(show)).catch(()=>{});
+  load();
+  setTimeout(()=>{if(document.getElementById('vis').hidden)load()},4000);
+  setTimeout(()=>{if(document.getElementById('vis').hidden)load()},12000);
 
   const up=document.getElementById('up');
   addEventListener('scroll',()=>up.classList.toggle('on',scrollY>700),{passive:true});
