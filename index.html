@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>M3wiya portfolio</title>
-<meta name="claude:search" content="A personal portfolio page for a cybersecurity student and CTF player, styled like a dark terminal with phosphor-green text. Visitors read about awards and CTF rankings, featured security projects, skills, experience, teaching, certifications and contact links, and can switch the whole page between English and Arabic. Also known as a hacker-style resume, developer portfolio or personal homepage.">
+<meta name="claude:search" content="A personal portfolio page for a cybersecurity student and CTF player, styled like a dark terminal with phosphor-green text and a 3D network globe. Visitors read about awards and CTF rankings, skills, experience, teaching, certifications and contact links, and can switch the whole page between English and Arabic. Also known as a hacker-style resume, developer portfolio or personal homepage.">
 <meta name="description" content="Moawiya Horini (its_m3wiya) — cybersecurity student at Hebron University: CTF player, builder of AI-driven security tools and Arabic cybersecurity trainer.">
 <meta property="og:title" content="Moawiya Horini — Cybersecurity Portfolio">
 <meta property="og:description" content="1st place nationally at PCSAI 2026 with AR-PhishXAI, 1st in the Eng4You SOC bootcamp, 270+ labs solved, Arabic CTF trainer.">
@@ -55,7 +55,6 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
   <a class="logo ltr" href="#top">m3wiya<b>@</b>hebron:~$</a>
   <div class="links" id="links">
     <a href="#wins"><span class="en">Achievements</span><span class="ar">الإنجازات</span></a>
-    <a href="#projects"><span class="en">Projects</span><span class="ar">المشاريع</span></a>
     <a href="#skills"><span class="en">Skills</span><span class="ar">المهارات</span></a>
     <a href="#exp"><span class="en">Experience</span><span class="ar">الخبرات</span></a>
     <a href="#teach"><span class="en">Teaching</span><span class="ar">التدريب</span></a>
@@ -72,6 +71,9 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center;position:relative}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 .hi{font:600 16px var(--mono);color:var(--acc);margin:0 0 14px}
+.me{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.me .hi{margin:0}
+.me img{width:104px;height:104px;border-radius:50%;object-fit:cover;border:2px solid var(--acc);box-shadow:0 0 0 5px rgba(61,252,139,.12),0 10px 30px -8px rgba(61,252,139,.45);flex:none}
 h1{font:700 clamp(40px,6vw,62px)/1.04 var(--sans);margin:0 0 18px}
 html[lang=ar] h1{font-family:'IBM Plex Sans Arabic',sans-serif;line-height:1.2}
 .lead{font-size:clamp(17px,1.6vw,19px);color:var(--dim);max-width:36em;margin:0 0 28px}
@@ -93,7 +95,7 @@ html[lang=ar] h1{font-family:'IBM Plex Sans Arabic',sans-serif;line-height:1.2}
 </style>
 <header class="band hero" id="top"><div class="wrap">
   <div>
-    <p class="hi ltr">&gt; whoami</p>
+    <div class="me"><img src="avatar.jpg" width="104" height="104" alt="Moawiya Horini"><p class="hi ltr">&gt; whoami</p></div>
     <h1><span class="en">Moawiya Horini</span><span class="ar">معاوية هريني</span></h1>
     <p class="lead">
       <span class="en">Cybersecurity student at Hebron University (Cybersecurity – Cybercrime Track), passionate about offensive security, digital forensics and AI-driven security solutions. I compete in CTFs, build practical security projects, and contribute to cybersecurity education through technical training and community initiatives.</span>
@@ -102,7 +104,7 @@ html[lang=ar] h1{font-family:'IBM Plex Sans Arabic',sans-serif;line-height:1.2}
     <div class="cta">
       <a class="btn p" href="https://github.com/m3wiya-horaini" target="_blank" rel="noopener">GitHub ↗</a>
       <a class="btn" href="https://www.linkedin.com/in/moawiya-horini-b10748357/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="btn" href="#projects"><span class="en">Featured projects</span><span class="ar">أبرز المشاريع</span></a>
+      <a class="btn" href="#contact"><span class="en">Contact me</span><span class="ar">تواصل معي</span></a>
     </div>
     <p class="vis" id="vis" hidden><i></i><b id="visn"></b> <span class="en">visitors so far</span><span class="ar">زائر حتى الآن</span></p>
   </div>
@@ -120,8 +122,6 @@ html[lang=ar] h1{font-family:'IBM Plex Sans Arabic',sans-serif;line-height:1.2}
   <span class="k">"metactf"</span>:  <span class="f">"Top 15 of 1500"</span>,
   <span class="k">"location"</span>: <span class="f">"Hebron, Palestine"</span>
 }
-<span class="c">└─$</span> ls ~/projects
-<span class="k">AR-PhishXAI/</span>  <span class="k">SOC-lab/</span>  <span class="k">PHISH-OR-LEGIT/</span>  <span class="k">Hissati/</span>
 <span class="c">└─$</span> <span class="cur"></span></pre>
   </div>
 </div></header>
@@ -148,9 +148,9 @@ html[dir=rtl] .t i{background:linear-gradient(270deg,#1f9c57,var(--acc))}
   <h2><span class="en">Achievements &amp; CTF rankings</span><span class="ar">الإنجازات وترتيب المسابقات</span></h2>
   <p class="sub"><span class="en">Awards from national competitions and bootcamps, plus results from international CTFs.</span><span class="ar">جوائز من مسابقات ومعسكرات تدريبية وطنية، ونتائج من مسابقات CTF دولية.</span></p>
   <div class="aw">
-    <div class="a top"><b>#1</b><h3><span class="en">National — PCSAI 2026</span><span class="ar">المركز الأول وطنياً — PCSAI 2026</span></h3><small><span class="en">Cybersecurity &amp; AI conference, Birzeit, with the AR-PhishXAI project</span><span class="ar">مؤتمر الأمن السيبراني والذكاء الاصطناعي، بيرزيت، بمشروع AR-PhishXAI</span></small></div>
+    <div class="a top"><b>#1</b><h3><span class="en">National — PCSAI 2026</span><span class="ar">المركز الأول وطنياً — PCSAI 2026</span></h3><small><span class="en">Cybersecurity &amp; AI conference, Birzeit, with the AR-PhishXAI project. Award included a ticket to Black Hat Riyadh 2026</span><span class="ar">مؤتمر الأمن السيبراني والذكاء الاصطناعي، بيرزيت، بمشروع AR-PhishXAI. الجائزة شملت تذكرة لحضور Black Hat الرياض 2026</span></small></div>
     <div class="a top"><b>#1</b><h3><span class="en">Eng4You Bootcamp — SOC project</span><span class="ar">معسكر Eng4You — مشروع SOC</span></h3><small><span class="en">Built and monitored a full SOC lab with Splunk and pfSense</span><span class="ar">بناء ومراقبة بيئة SOC كاملة باستخدام Splunk وpfSense</span></small></div>
-    <div class="a"><b>#3</b><h3>BirzeitCTF</h3><small><span class="en">National, with team HU_Cyber</span><span class="ar">على المستوى الوطني مع فريق HU_Cyber</span></small></div>
+    <div class="a"><b>#3</b><h3>BirzeitCTF 2026</h3><small><span class="en">National, with team HU_Cyber — 3,878 points</span><span class="ar">على المستوى الوطني مع فريق HU_Cyber — 3,878 نقطة</span></small></div>
     <div class="a"><b>270+</b><h3><span class="en">Hands-on labs</span><span class="ar">مختبر عملي</span></h3><small><span class="en">Solved across practice platforms, mostly web exploitation</span><span class="ar">محلولة على منصات التدريب، أغلبها في استغلال الويب</span></small></div>
   </div>
   <div class="rank" id="rank"><p class="rh"><span class="en">International CTF results</span><span class="ar">نتائج مسابقات CTF الدولية</span></p></div>
@@ -180,74 +180,6 @@ html[dir=rtl] .t i{background:linear-gradient(270deg,#1f9c57,var(--acc))}
 .flow span{padding:8px 10px;border:1px solid #2b5c40;border-radius:8px;background:#06120b}
 .flow i{color:var(--acc);font-style:normal}
 </style>
-<section class="band" id="projects"><div class="wrap">
-  <h2><span class="en">Featured projects</span><span class="ar">أبرز المشاريع</span></h2>
-  <p class="sub"><span class="en">What each project solves, what I did on it, and what it's built with.</span><span class="ar">ما المشكلة التي يحلها كل مشروع، وما دوري فيه، وبماذا بُني.</span></p>
-  <div class="pg">
-
-    <article class="card feat">
-      <div style="display:flex;flex-direction:column;gap:12px">
-        <span class="badge"><span class="en">1st place nationally · PCSAI 2026</span><span class="ar">المركز الأول وطنياً · PCSAI 2026</span></span>
-        <h3>AR-PhishXAI</h3>
-        <p class="en">A browser extension that protects users from phishing. It analyzes a URL the moment the user hovers over a link and checks the domain's information, flagging suspicious or malicious sites before they are visited. Explainable AI shows why a link was flagged.</p>
-        <p class="ar">إضافة للمتصفح تحمي المستخدمين من هجمات التصيد الاحتيالي، من خلال تحليل الرابط بمجرد التأشير عليه وفحص معلومات النطاق، للمساعدة في اكتشاف المواقع المشبوهة قبل الدخول إليها، مع تفسير سبب تصنيف الرابط بالذكاء الاصطناعي القابل للتفسير.</p>
-        <div class="flow" aria-label="How it works"><span>hover link</span><i>→</i><span>Chrome extension</span><i>→</i><span>FastAPI</span><i>→</i><span>XGBoost</span><i>→</i><span>SHAP explanation</span></div>
-      </div>
-      <dl class="kv">
-        <div><dt>Role</dt><dd><span class="en">Team lead &amp; developer</span><span class="ar">قائد الفريق ومطوّر</span></dd></div>
-        <div><dt>Team</dt><dd><span class="en">Moawiya Horini, Abdulhameed Alzaro, Ahmad Oqaili</span><span class="ar">معاوية هريني، عبد الحميد الزرو، أحمد العقيلي</span></dd></div>
-        <div><dt>Stack</dt><dd class="chips"><span>Python</span><span>FastAPI / Uvicorn</span><span>XGBoost</span><span>SHAP</span><span>Chrome Extension</span></dd></div>
-        <div><dt>Features</dt><dd><span class="en">On-hover URL analysis · domain checks · ML classification · explainable verdicts</span><span class="ar">تحليل الرابط عند التأشير · فحص النطاق · تصنيف بالتعلم الآلي · نتائج قابلة للتفسير</span></dd></div>
-      </dl>
-    </article>
-
-    <article class="card">
-      <span class="badge"><span class="en">1st place · Eng4You Bootcamp</span><span class="ar">المركز الأول · معسكر Eng4You</span></span>
-      <h3>SOC Monitoring Lab</h3>
-      <p class="en">Built a working SOC environment, simulated attacks against it, then collected and analyzed the logs to detect them.</p>
-      <p class="ar">بناء بيئة SOC عملية، ومحاكاة هجمات عليها، ثم جمع السجلات وتحليلها لاكتشاف تلك الهجمات.</p>
-      <ul>
-        <li><span class="en">Log pipeline from Apache and pfSense via Universal Forwarder</span><span class="ar">جمع سجلات Apache وpfSense عبر Universal Forwarder</span></li>
-        <li><span class="en">Attack simulation from Kali Linux</span><span class="ar">محاكاة الهجمات من Kali Linux</span></li>
-        <li><span class="en">Custom searches, alerts and dashboards in Splunk</span><span class="ar">بناء Searches وAlerts وDashboards في Splunk</span></li>
-      </ul>
-      <div class="chips"><span>Splunk Enterprise</span><span>Universal Forwarder</span><span>pfSense</span><span>Apache</span><span>Kali Linux</span></div>
-    </article>
-
-    <article class="card">
-      <span class="badge"><span class="en">Live awareness game</span><span class="ar">لعبة توعية مباشرة</span></span>
-      <h3>PHISH OR LEGIT?</h3>
-      <p class="en">A live voting game: the audience sees realistic messages and votes whether each is a phish or legit, then learns the tell-tale signs. Run as my interactive segment at Hebron University's cybersecurity awareness day.</p>
-      <p class="ar">لعبة تصويت مباشرة «صدّق أو احذر؟»: يرى الجمهور رسائل واقعية ويصوّت هل هي تصيّد أم سليمة، ثم يتعرّف على العلامات الكاشفة. قدّمتها كفقرة تفاعلية في يوم التوعية بالأمن السيبراني في جامعة الخليل.</p>
-      <dl class="kv"><div><dt>Role</dt><dd><span class="en">Creator &amp; presenter</span><span class="ar">صاحب الفكرة ومقدّمها</span></dd></div></dl>
-    </article>
-
-    <article class="card">
-      <span class="badge"><span class="en">EdTech</span><span class="ar">تقنيات التعليم</span></span>
-      <h3><span class="en">Hissati</span><span class="ar">حصتي</span></h3>
-      <p class="en">An adaptive learning platform for the Palestinian curriculum built around a diagnose → remediate → evaluate cycle.</p>
-      <p class="ar">منصة تعلّم تكيّفي للمنهاج الفلسطيني مبنية على دورة: تشخيص ← علاج ← تقييم.</p>
-      <dl class="kv"><div><dt>Role</dt><dd><span class="en">Creator &amp; developer</span><span class="ar">صاحب المشروع ومطوّره</span></dd></div></dl>
-    </article>
-
-    <article class="card">
-      <span class="badge"><span class="en">Arabic NLP</span><span class="ar">معالجة العربية</span></span>
-      <h3>Lahja Bridge</h3>
-      <p class="en">A Chrome extension that normalizes Arabic dialects and Arabizi before they reach AI input fields, so models understand what people actually type.</p>
-      <p class="ar">إضافة Chrome توحّد اللهجات العربية والعربيزي قبل وصولها إلى حقول إدخال الذكاء الاصطناعي، ليفهم النموذج ما يكتبه الناس فعلاً.</p>
-      <dl class="kv"><div><dt>Role</dt><dd><span class="en">Developer</span><span class="ar">مطوّر</span></dd></div></dl>
-      <div class="chips"><span>Chrome MV3</span><span>JavaScript</span><span>NLP</span></div>
-    </article>
-
-    <article class="card">
-      <span class="badge"><span class="en">Writing</span><span class="ar">تأليف</span></span>
-      <h3><span class="en">Arabic CTF book</span><span class="ar">كتاب CTF بالعربية</span></h3>
-      <p class="en">A beginner-to-intermediate CTF book in Arabic. Web sections finished: SQLi, XSS, CSRF and LFI/RFI, each with diagrams and worked examples.</p>
-      <p class="ar">كتاب CTF بالعربية للمبتدئين والمتوسطين. أُنجزت أقسام الويب: SQLi وXSS وCSRF وLFI/RFI مع رسوم توضيحية وأمثلة عملية.</p>
-      <dl class="kv"><div><dt>Role</dt><dd><span class="en">Co-author</span><span class="ar">مؤلف مشارك</span></dd></div></dl>
-    </article>
-  </div>
-</div></section>
 
 <style>
 .sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
@@ -306,8 +238,8 @@ html[dir=rtl] .t i{background:linear-gradient(270deg,#1f9c57,var(--acc))}
   <div class="tl">
     <div class="st"><span class="w ltr">QM Cyber Code</span>
       <h3><span class="en">Co-founder, trainer &amp; content developer</span><span class="ar">شريك مؤسس، مدرّب ومطوّر محتوى</span></h3>
-      <p class="en">An Arabic cybersecurity community co-run with Qais Taradeh.</p>
-      <p class="ar">مجتمع أمن سيبراني عربي أديره مع قيس طرادة.</p>
+      <p class="en">An Arabic cybersecurity community co-run with Qais Taradeh, with an audience of over 10,000 followers.</p>
+      <p class="ar">مجتمع أمن سيبراني عربي أديره مع قيس طرادة، يتابعه أكثر من 10,000 متابع.</p>
       <ul>
         <li><span class="en">Preparing technical content</span><span class="ar">إعداد المحتوى التقني</span></li>
         <li><span class="en">Designing curricula and hands-on tasks</span><span class="ar">تصميم المناهج والمهام العملية</span></li>
@@ -353,6 +285,10 @@ html[dir=rtl] .t i{background:linear-gradient(270deg,#1f9c57,var(--acc))}
 .contact{background:linear-gradient(180deg,var(--bg),#081510);border-top:1px solid var(--line);text-align:center}
 .contact .sub{margin-inline:auto}
 .contact .cta{justify-content:center}
+.mails{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
+.mails a{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:min(100%,280px);padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--pan);text-decoration:none;color:var(--dim);font-size:14px}
+.mails a:hover{border-color:var(--acc)}
+.mails b{font:600 15px var(--mono);color:var(--ink);overflow-wrap:anywhere}
 footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font:13px var(--mono);color:#6d8a79;text-align:center}
 #up{position:fixed;inset-inline-end:16px;bottom:16px;z-index:8;opacity:0;pointer-events:none;transition:opacity .2s}
 #up.on{opacity:1;pointer-events:auto}
@@ -364,6 +300,10 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font:13px var
     <a class="btn p" href="https://www.linkedin.com/in/moawiya-horini-b10748357/" target="_blank" rel="noopener">LinkedIn ↗</a>
     <a class="btn" href="https://github.com/m3wiya-horaini" target="_blank" rel="noopener">GitHub ↗</a>
     <a class="btn" href="https://www.instagram.com/qm_cyber_code/" target="_blank" rel="noopener">Instagram ↗</a>
+  </div>
+  <div class="mails">
+    <a href="mailto:moawea216@gmail.com"><span class="en">Personal</span><span class="ar">شخصي</span><b class="ltr">moawea216@gmail.com</b></a>
+    <a href="mailto:22410263@students.hebron.edu"><span class="en">University</span><span class="ar">جامعي</span><b class="ltr">22410263@students.hebron.edu</b></a>
   </div>
 </div></section>
 <footer class="ltr">© 2026 Moawiya Horini · its_m3wiya · <span style="color:var(--acc)">exit 0</span></footer>
