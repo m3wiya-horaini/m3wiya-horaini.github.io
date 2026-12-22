@@ -453,7 +453,8 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font:13px var
 .fx-cv.on{opacity:1}
 .hero.gl .term{background:rgba(5,8,6,.84)}
 .hero.gl .bar{background:rgba(12,20,16,.9)}
-@media(max-width:900px){.hero .fx-cv.on{opacity:.4}}
+@media(max-width:900px){.hero .fx-cv.on{opacity:.9}.hero h1,.hero .hi,.hero .lead{text-shadow:0 0 14px #070b09,0 0 4px #070b09,0 1px 2px #070b09}}
+@media(max-width:600px){.term pre{font-size:11px;padding:16px 12px 18px}}
 .term.tl3{transition:transform .25s ease-out}
 
 .term .ln.off,.term .ch.off{opacity:0}
@@ -581,7 +582,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font:13px var
       if(i===steps.length||calm.matches){pre.replaceChildren(...original);return}
       setTimeout(()=>{steps[i][1]();run(i+1)},steps[i][0]);
     };
-    const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();run(0)}},{threshold:.15});
+    const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();run(0)}},{threshold:.35,rootMargin:'0px 0px -30% 0px'});
     io.observe(term);
   });
 
@@ -711,8 +712,11 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font:13px var
       renderer.setPixelRatio(ratio);renderer.setSize(w,h,false);
       cam.aspect=w/h;cam.updateProjectionMatrix();
       viewH=2*6*Math.tan(25*Math.PI/180);viewW=viewH*cam.aspect;
-      const R=wide?Math.min(viewH*.54,viewW*.29):Math.min(viewW*.5,viewH*.4);
-      net.scale.setScalar(R);net.position.y=wide?0:viewH*.2;
+      const R=wide?Math.min(viewH*.54,viewW*.29):Math.min(viewW*.46,viewH*.3);
+      // Phone: centre the globe on the name, wherever the layout puts it.
+      const h1=hero.querySelector('h1'),hr=hero.getBoundingClientRect(),nr=h1.getBoundingClientRect();
+      const ny=(nr.top+nr.height/2-hr.top)/h;
+      net.scale.setScalar(R);net.position.y=wide?0:viewH*(.5-ny);
       nodeMat.size=R*.085;packMat.size=R*.13;dust.material.size=wide?.07:.045;
       dust.scale.set(viewW*.62,viewH*.62,2);
       aim();cx=goal;pose();
