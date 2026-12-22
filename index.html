@@ -446,6 +446,324 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font:13px var
   up.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 }
 </script>
+
+<!-- 3D and motion layer: optional. Everything above works and reads the same without it. -->
+<style>
+.fx-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+.fx-cv.on{opacity:1}
+.hero.gl .term{background:rgba(5,8,6,.84)}
+.hero.gl .bar{background:rgba(12,20,16,.9)}
+@media(max-width:900px){.hero .fx-cv.on{opacity:.4}}
+.term.tl3{transition:transform .25s ease-out}
+
+.term .ln.off,.term .ch.off{opacity:0}
+.term .ch{position:relative}
+.term .ch.now::after{content:"";position:absolute;inset-inline-start:100%;top:1px;width:9px;height:17px;background:var(--acc)}
+
+.rv{opacity:0;translate:0 28px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1),transform .2s ease-out;transition-delay:var(--d,0s),var(--d,0s),0s}
+.rv.in{opacity:1;translate:none}
+
+.gx{position:relative;display:inline-block}
+.gx::before,.gx::after{content:attr(data-t);content:attr(data-t) / "";position:absolute;inset:0;opacity:0;pointer-events:none}
+.gx::before{color:var(--acc)}
+.gx::after{color:var(--acc2)}
+@media(hover:hover){
+  .gx:hover::before{animation:gx1 .9s steps(1) 2}
+  .gx:hover::after{animation:gx2 .9s steps(1) 2}
+}
+@keyframes gx1{0%{opacity:.85;transform:translate(-3px,0);clip-path:inset(12% 0 68% 0)}15%{transform:translate(3px,1px);clip-path:inset(58% 0 20% 0)}30%{transform:translate(-2px,0);clip-path:inset(34% 0 48% 0)}45%{opacity:0}65%{opacity:.85;transform:translate(3px,0);clip-path:inset(74% 0 8% 0)}80%,100%{opacity:0}}
+@keyframes gx2{0%{opacity:.75;transform:translate(3px,0);clip-path:inset(62% 0 16% 0)}15%{transform:translate(-3px,-1px);clip-path:inset(20% 0 62% 0)}30%{transform:translate(2px,0);clip-path:inset(80% 0 4% 0)}45%{opacity:0}65%{opacity:.75;transform:translate(-3px,0);clip-path:inset(40% 0 44% 0)}80%,100%{opacity:0}}
+
+.card.tilt{position:relative;isolation:isolate}
+.card.tilt::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(61,252,139,.17),transparent 70%)}
+.card.tilt:hover{border-color:#2f7a50;box-shadow:0 24px 60px -30px rgba(61,252,139,.4)}
+.card.tilt:hover::after{opacity:1}
+
+.contact.rain{position:relative;overflow:hidden}
+.contact.rain .wrap{position:relative}
+.contact .fx-cv.on{opacity:.1}
+
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;translate:none}.term .off{opacity:1!important}.term .ch.now::after{display:none}}
+@media print{.rv{opacity:1!important;translate:none!important}.term .off{opacity:1!important}.fx-cv{display:none}}
+</style>
+<script>
+{
+  const root=document.documentElement;
+  const calm=matchMedia('(prefers-reduced-motion:reduce)');
+  const mouse=matchMedia('(hover:hover) and (pointer:fine)');
+  const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+  const hero=document.getElementById('top'),term=hero.querySelector('.term');
+  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+  // One failing effect must not take the others down with it.
+  const safe=f=>{try{f()}catch(e){console.warn('fx skipped:',e)}};
+  const canvas=()=>{const c=document.createElement('canvas');c.className='fx-cv';c.setAttribute('aria-hidden','true');return c};
+
+  // Calls step(dt) every frame, only while el is on screen, the tab is visible and motion is allowed.
+  const runWhenSeen=(el,step)=>{
+    let seen=false,id=0,last=0,dead=false;
+    const tick=t=>{id=requestAnimationFrame(tick);const dt=Math.max(0,(t-last)/1000);last=t;step(dt)};
+    const sync=()=>{
+      const go=seen&&!dead&&!document.hidden&&!calm.matches;
+      if(go&&!id){last=performance.now();id=requestAnimationFrame(tick)}
+      else if(!go&&id){cancelAnimationFrame(id);id=0}
+    };
+    new IntersectionObserver(es=>{seen=es[es.length-1].isIntersecting;sync()}).observe(el);
+    document.addEventListener('visibilitychange',sync);
+    calm.addEventListener('change',sync);
+    return()=>{dead=true;sync()};
+  };
+
+  /* ---- numbers and bars count up from zero ---- */
+  const count=(ms,draw)=>{
+    const t0=performance.now();
+    const f=t=>{const p=calm.matches?1:clamp((t-t0)/ms,0,1);draw(1-Math.pow(1-p,3),p===1);if(p<1)requestAnimationFrame(f)};
+    draw(0,false);requestAnimationFrame(f);
+  };
+  const countAward=b=>{
+    const full=b.textContent,m=full.match(/^(\D*)(\d+)(\D*)$/);
+    if(m)count(1500,(p,end)=>{b.textContent=end?full:m[1]+Math.round(m[2]*p)+m[3]});
+  };
+  const countRanks=box=>$$('.r',box).forEach(r=>{
+    const bar=r.querySelector('.t i'),n=r.querySelector('.n');
+    const w=bar.style.width,full=n.textContent,m=full.match(/^(\D*)([\d.]+)(\D*)$/);
+    count(1500,(p,end)=>{
+      bar.style.width=end?w:parseFloat(w)*p+'%';
+      if(m)n.textContent=end?full:m[1]+(m[2]*p).toFixed(1)+m[3];
+    });
+  });
+
+  /* ---- sections fade and slide in ---- */
+  safe(()=>{
+    if(calm.matches||!('IntersectionObserver' in window))return;
+    const io=new IntersectionObserver(es=>{
+      let i=0;
+      for(const e of es){
+        if(!e.isIntersecting)continue;
+        const x=e.target;io.unobserve(x);
+        x.style.setProperty('--d',Math.min(i++*.08,.4)+'s');
+        x.classList.add('in');
+        if(x.matches('.a'))countAward(x.querySelector('b'));
+        if(x.id==='rank')countRanks(x);
+      }
+    },{threshold:.1});
+    // #rank and #cl are observed whole: their rows are rebuilt on every language switch.
+    $$('section h2,section .sub,.a,#rank,.note,.card,.sg,.st,#cl,.contact .cta').forEach(x=>{x.classList.add('rv');io.observe(x)});
+  });
+
+  /* ---- name glitch ---- */
+  safe(()=>$$('h1 span',hero).forEach(s=>{s.dataset.t=s.textContent;s.classList.add('gx')}));
+
+  /* ---- terminal typing: the text stays in place, only its opacity changes ---- */
+  safe(()=>{
+    if(calm.matches||!('IntersectionObserver' in window))return;
+    const pre=term.querySelector('pre'),original=[...pre.childNodes];
+    const mk=c=>{const s=document.createElement('span');s.className=c;return s};
+    const lines=[mk('ln off')];
+    const put=n=>lines[lines.length-1].append(n);
+    for(const n of original){
+      if(n.nodeType!==3){put(n.cloneNode(true));continue}
+      n.data.split('\n').forEach((t,i)=>{if(i){put('\n');lines.push(mk('ln off'))}if(t)put(t)});
+    }
+    const steps=[];
+    for(const ln of lines){
+      const [a,b]=ln.childNodes;
+      const cmd=a&&a.textContent==='└─$'&&b&&b.nodeType===3&&b.data.trim()?b:null;
+      steps.push([cmd?350:55,()=>ln.classList.remove('off')]);
+      if(!cmd)continue;
+      let prev=null;
+      const chars=[...cmd.data].map(c=>{const s=mk('ch off');s.textContent=c;return s});
+      cmd.replaceWith(...chars);
+      chars.forEach((s,i)=>steps.push([i?60:300,()=>{prev&&prev.classList.remove('now');s.classList.remove('off');s.classList.add('now');prev=s}]));
+      steps.push([320,()=>prev.classList.remove('now')]);
+    }
+    pre.replaceChildren(...lines);
+    const run=i=>{
+      if(i===steps.length||calm.matches){pre.replaceChildren(...original);return}
+      setTimeout(()=>{steps[i][1]();run(i+1)},steps[i][0]);
+    };
+    const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();run(0)}},{threshold:.15});
+    io.observe(term);
+  });
+
+  /* ---- mouse tilt ---- */
+  safe(()=>{
+    term.classList.add('tl3');
+    hero.addEventListener('pointermove',e=>{
+      if(!mouse.matches||calm.matches)return;
+      const r=hero.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      term.style.transform=`perspective(1100px) rotateX(${(-y*10).toFixed(2)}deg) rotateY(${(x*12).toFixed(2)}deg)`;
+    });
+    hero.addEventListener('pointerleave',()=>{term.style.transform=''});
+
+    $$('.card').forEach(c=>{
+      const max=c.matches('.feat')?3:8;
+      let box=null;
+      c.classList.add('tilt');
+      // Measured once on entry, in page coordinates, so the tilt does not feed back into itself.
+      c.addEventListener('pointerenter',()=>{const r=c.getBoundingClientRect();box={x:r.left+scrollX,y:r.top+scrollY,w:r.width,h:r.height}});
+      c.addEventListener('pointermove',e=>{
+        if(!box||!mouse.matches)return;
+        const x=clamp((e.pageX-box.x)/box.w,0,1),y=clamp((e.pageY-box.y)/box.h,0,1);
+        c.style.setProperty('--mx',(x*100).toFixed(1)+'%');c.style.setProperty('--my',(y*100).toFixed(1)+'%');
+        if(!calm.matches)c.style.transform=`perspective(900px) rotateX(${((.5-y)*max).toFixed(2)}deg) rotateY(${((x-.5)*max).toFixed(2)}deg)`;
+      });
+      c.addEventListener('pointerleave',()=>{c.style.transform='';box=null});
+    });
+  });
+
+  /* ---- faint matrix rain, contact section only ---- */
+  safe(()=>{
+    const sec=document.getElementById('contact'),cv=canvas(),g=cv.getContext('2d');
+    if(!g)return;
+    const cell=18,glyphs='01<>/{}$#*+=ABCDEF23456789';
+    let w=0,h=0,drops=[],acc=0;
+    const size=()=>{
+      const pr=Math.min(devicePixelRatio||1,1.5);
+      w=sec.clientWidth;h=sec.clientHeight;
+      cv.width=w*pr;cv.height=h*pr;g.setTransform(pr,0,0,pr,0,0);
+      g.font='14px "JetBrains Mono",monospace';
+      const rows=Math.ceil(h/cell);
+      drops=Array.from({length:Math.ceil(w/cell)},()=>-Math.floor(Math.random()*rows*1.5));
+    };
+    sec.classList.add('rain');sec.prepend(cv);
+    new ResizeObserver(size).observe(sec);
+    runWhenSeen(sec,dt=>{
+      acc+=dt;if(acc<.07)return;acc=0;
+      cv.classList.add('on');
+      g.globalCompositeOperation='destination-out';g.fillStyle='rgba(0,0,0,.09)';g.fillRect(0,0,w,h);
+      g.globalCompositeOperation='source-over';g.fillStyle='#3dfc8b';
+      drops.forEach((y,i)=>{
+        if(y>=0)g.fillText(glyphs[Math.random()*glyphs.length|0],i*cell,(y+1)*cell);
+        drops[i]=y*cell>h&&Math.random()>.95?0:y+1;
+      });
+    });
+    calm.addEventListener('change',()=>{if(calm.matches)cv.classList.remove('on')});
+  });
+
+  /* ---- 3D network behind the hero ---- */
+  const scene3d=(cv,gl)=>{
+    const T=window.THREE,small=innerWidth<=900;
+    const renderer=new T.WebGLRenderer({canvas:cv,context:gl,alpha:true});
+    let ratio=Math.min(devicePixelRatio||1,small?1.5:2);
+    renderer.setClearColor(0,0);
+    const scene=new T.Scene(),cam=new T.PerspectiveCamera(50,1,.1,50);
+    cam.position.z=6;
+    scene.fog=new T.Fog(0x000000,4,9.5); // black + additive blending = fades out with depth
+
+    const dot=document.createElement('canvas');dot.width=dot.height=64;
+    const d=dot.getContext('2d'),gr=d.createRadialGradient(32,32,0,32,32,32);
+    gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.22,'rgba(255,255,255,.75)');gr.addColorStop(.5,'rgba(255,255,255,.18)');gr.addColorStop(1,'rgba(255,255,255,0)');
+    d.fillStyle=gr;d.fillRect(0,0,64,64);
+    const map=new T.CanvasTexture(dot);
+    const glow=(color,opacity)=>new T.PointsMaterial({color,opacity,map,transparent:true,depthWrite:false,blending:T.AdditiveBlending});
+    const wire=(color,opacity)=>new T.LineBasicMaterial({color,opacity,transparent:true,depthWrite:false,blending:T.AdditiveBlending});
+    const geo=a=>new T.BufferGeometry().setAttribute('position',new T.BufferAttribute(a,3));
+
+    // Nodes spread evenly over a unit sphere, each linked to its nearest neighbours.
+    const N=small?70:160,nodes=[],edges=[],used=new Set();
+    for(let i=0;i<N;i++){
+      const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.399963,k=.94+Math.random()*.12;
+      nodes.push(new T.Vector3(Math.cos(a)*r*k,y*k,Math.sin(a)*r*k));
+    }
+    nodes.forEach((p,i)=>{
+      nodes.map((q,j)=>[p.distanceToSquared(q),j]).sort((a,b)=>a[0]-b[0]).slice(1,5).forEach(([,j])=>{
+        const key=Math.min(i,j)+'-'+Math.max(i,j);
+        if(!used.has(key)){used.add(key);edges.push([p,nodes[j]])}
+      });
+    });
+    const flat=vs=>{const a=new Float32Array(vs.length*3);vs.forEach((v,i)=>v.toArray(a,i*3));return a};
+    const net=new T.Group(),nodeMat=glow(0x3dfc8b,1);
+    net.add(new T.LineSegments(geo(flat(edges.flat())),wire(0x3dfc8b,.34)),new T.Points(geo(flat(nodes)),nodeMat));
+    const core=new T.LineSegments(new T.WireframeGeometry(new T.IcosahedronGeometry(.46,1)),wire(0x7fd8ff,.2));
+    net.add(core);
+
+    // Data packets travelling along the links.
+    const packets=Array.from({length:small?8:20},()=>({e:edges[Math.random()*edges.length|0],t:Math.random(),v:.5+Math.random()*.7}));
+    const packGeo=geo(new Float32Array(packets.length*3)),packMat=glow(0xd9ffe8,1),v=new T.Vector3();
+    const movePackets=dt=>{
+      packets.forEach((p,i)=>{
+        p.t+=dt*p.v;
+        if(p.t>1){p.t=0;p.e=edges[Math.random()*edges.length|0]}
+        packGeo.attributes.position.setXYZ(i,...v.lerpVectors(p.e[0],p.e[1],p.t).toArray());
+      });
+      packGeo.attributes.position.needsUpdate=true;
+    };
+    const packs=new T.Points(packGeo,packMat);packs.frustumCulled=false;net.add(packs);
+
+    // Floating dust, stored as -1..1 and stretched to the view in fit().
+    const M=small?150:500,dustPos=new Float32Array(M*3).map(()=>Math.random()*2-1);
+    const dust=new T.Points(geo(dustPos),glow(0x3dfc8b,.6));dust.frustumCulled=false;
+    scene.add(net,dust);
+
+    let cx=0,goal=0,viewW=1,viewH=1,spin=0,time=0,mx=0,my=0,sx=0,sy=0;
+    const pose=()=>{
+      net.position.x=cx+sx*.18;
+      net.rotation.set(.3+sy*.3,spin+sx*.5,.12);
+      core.rotation.y=-spin*2.2;
+      dust.position.set(-sx*.45,sy*.3,0);
+      renderer.render(scene,cam);
+    };
+    const aim=()=>{goal=innerWidth>900?viewW*.215*(root.dir==='rtl'?-1:1):0};
+    const fit=()=>{
+      const w=hero.clientWidth,h=hero.clientHeight,wide=innerWidth>900;
+      if(!w||!h)return;
+      renderer.setPixelRatio(ratio);renderer.setSize(w,h,false);
+      cam.aspect=w/h;cam.updateProjectionMatrix();
+      viewH=2*6*Math.tan(25*Math.PI/180);viewW=viewH*cam.aspect;
+      const R=wide?Math.min(viewH*.54,viewW*.29):Math.min(viewW*.5,viewH*.4);
+      net.scale.setScalar(R);net.position.y=wide?0:viewH*.2;
+      nodeMat.size=R*.085;packMat.size=R*.13;dust.material.size=wide?.07:.045;
+      dust.scale.set(viewW*.62,viewH*.62,2);
+      aim();cx=goal;pose();
+    };
+    movePackets(0);fit();
+    new ResizeObserver(fit).observe(hero);
+    new MutationObserver(()=>{aim();if(calm.matches){cx=goal;pose()}}).observe(root,{attributes:true,attributeFilter:['dir']});
+    addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1}},{passive:true});
+
+    let lost=false,frames=0,spent=0;
+    const stop=runWhenSeen(hero,raw=>{
+      if(lost)return;
+      const dt=Math.min(raw,.05),ease=1-Math.exp(-dt*4);
+      time+=dt;spin+=dt*.12;
+      sx+=(mx-sx)*ease;sy+=(my-sy)*ease;cx+=(goal-cx)*ease;
+      const a=dust.geometry.attributes.position;
+      for(let i=0;i<M;i++){
+        let y=a.getY(i)+dt*(.012+i%7*.004);
+        a.setXYZ(i,a.getX(i)+Math.sin(time*.5+i)*dt*.008,y>1?y-2:y,a.getZ(i));
+      }
+      a.needsUpdate=true;
+      movePackets(dt);pose();
+      // Slow device: drop to 1x resolution first, then settle on a still image.
+      if(raw<.5){frames++;spent+=raw}
+      if(frames===90){
+        if(spent/frames>.045){if(ratio>1){ratio=1;fit()}else stop()}
+        frames=spent=0;
+      }
+    });
+    cv.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;cv.classList.remove('on');hero.classList.remove('gl')});
+    cv.addEventListener('webglcontextrestored',()=>{lost=false;fit();cv.classList.add('on');hero.classList.add('gl')});
+    hero.classList.add('gl');cv.classList.add('on');
+  };
+
+  safe(()=>{
+    // No WebGL: keep the plain hero and do not download the library at all.
+    const cv=canvas(),opt={alpha:true,antialias:true};
+    const gl=cv.getContext('webgl2',opt)||cv.getContext('webgl',opt);
+    if(!gl)return;
+    const load=()=>{
+      const s=document.createElement('script');
+      s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+      s.integrity='sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==';
+      s.crossOrigin='anonymous';s.async=true;
+      s.onload=()=>safe(()=>{hero.prepend(cv);try{scene3d(cv,gl)}catch(e){cv.remove();hero.classList.remove('gl');throw e}});
+      document.head.append(s);
+    };
+    'requestIdleCallback' in window?requestIdleCallback(load,{timeout:1500}):setTimeout(load,300);
+  });
+}
+</script>
 <script data-goatcounter="https://m3wiya.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
