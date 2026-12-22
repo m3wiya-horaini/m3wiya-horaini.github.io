@@ -84,6 +84,10 @@ html[lang=ar] h1{font-family:'IBM Plex Sans Arabic',sans-serif;line-height:1.2}
 .bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840;margin-inline-end:10px}
 .term pre{margin:0;padding:20px 20px 24px;font:14px/1.75 var(--mono);color:#bfe9cd;overflow-x:auto;white-space:pre}
 .term .c{color:var(--acc)}.term .k{color:var(--acc2)}.term .f{color:#ffd166}
+.vis{display:inline-flex;align-items:center;gap:8px;margin:22px 0 0;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(13,21,17,.7);font-size:15px;color:var(--dim)}
+.vis[hidden]{display:none}
+.vis i{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(61,252,139,.15)}
+.vis b{font:700 16px var(--mono);color:var(--ink);direction:ltr;unicode-bidi:isolate}
 .cur{display:inline-block;width:9px;height:17px;background:var(--acc);vertical-align:-3px;animation:bl 1s steps(2) infinite}
 @keyframes bl{50%{opacity:0}}
 </style>
@@ -100,6 +104,7 @@ html[lang=ar] h1{font-family:'IBM Plex Sans Arabic',sans-serif;line-height:1.2}
       <a class="btn" href="https://www.linkedin.com/in/moawiya-horini-b10748357/" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a class="btn" href="#projects"><span class="en">Featured projects</span><span class="ar">أبرز المشاريع</span></a>
     </div>
+    <p class="vis" id="vis" hidden><i></i><b id="visn"></b> <span class="en">visitors so far</span><span class="ar">زائر حتى الآن</span></p>
   </div>
   <div class="term" aria-label="Terminal summary">
     <div class="bar"><i></i><i></i><i></i>its_m3wiya — zsh</div>
@@ -428,10 +433,16 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font:13px var
   menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
   document.getElementById('links').addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
 
+  const GC='https://m3wiya.goatcounter.com';
+  fetch(GC+'/counter//.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+    if(d&&d.count){document.getElementById('visn').textContent=String(d.count);document.getElementById('vis').hidden=false}
+  }).catch(()=>{});
+
   const up=document.getElementById('up');
   addEventListener('scroll',()=>up.classList.toggle('on',scrollY>700),{passive:true});
   up.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 }
 </script>
+<script data-goatcounter="https://m3wiya.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
