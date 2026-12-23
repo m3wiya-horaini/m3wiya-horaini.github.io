@@ -60,6 +60,7 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
     <a href="#exp"><span class="en">Experience</span><span class="ar">الخبرات</span></a>
     <a href="#teach"><span class="en">Teaching</span><span class="ar">التدريب</span></a>
     <a href="#certs"><span class="en">Certifications</span><span class="ar">الشهادات</span></a>
+    <a href="#gallery"><span class="en">Gallery</span><span class="ar">الصور</span></a>
     <a href="#contact"><span class="en">Contact</span><span class="ar">تواصل</span></a>
   </div>
   <button class="nb" id="lang" type="button" aria-label="Switch language"><span class="en">عربي</span><span class="ar">EN</span></button>
@@ -181,7 +182,7 @@ html[dir=rtl] .t i{background:linear-gradient(270deg,#1f9c57,var(--acc))}
   <div class="aw">
     <div class="a top"><b>#1</b><h3><span class="en">National — PCSAI 2026</span><span class="ar">المركز الأول وطنياً — PCSAI 2026</span></h3><small><span class="en">Cybersecurity &amp; AI conference, Birzeit, with the AR-PhishXAI project. Award included a ticket to Black Hat Riyadh 2026</span><span class="ar">مؤتمر الأمن السيبراني والذكاء الاصطناعي، بيرزيت، بمشروع AR-PhishXAI. الجائزة شملت تذكرة لحضور Black Hat الرياض 2026</span></small></div>
     <div class="a top"><b>#1</b><h3><span class="en">Eng4You Bootcamp — SOC project</span><span class="ar">معسكر Eng4You — مشروع SOC</span></h3><small><span class="en">Built and monitored a full SOC lab with Splunk and pfSense</span><span class="ar">بناء ومراقبة بيئة SOC كاملة باستخدام Splunk وpfSense</span></small></div>
-    <div class="a"><b>#3</b><h3>BirzeitCTF 2026</h3><small><span class="en">National, with team HU_Cyber — 3,878 points</span><span class="ar">على المستوى الوطني مع فريق HU_Cyber — 3,878 نقطة</span></small></div>
+    <div class="a"><b>#3</b><h3>BirzeitCTF 2026</h3><small><span class="en">National, with team HU_Cyber — 3,854 points</span><span class="ar">على المستوى الوطني مع فريق HU_Cyber — 3,854 نقطة</span></small></div>
     <div class="a"><b>270+</b><h3><span class="en">Hands-on labs</span><span class="ar">مختبر عملي</span></h3><small><span class="en">Solved across practice platforms, mostly web exploitation</span><span class="ar">محلولة على منصات التدريب، أغلبها في استغلال الويب</span></small></div>
   </div>
   <div class="rank" id="rank"><p class="rh"><span class="en">International CTF results</span><span class="ar">نتائج مسابقات CTF الدولية</span></p></div>
@@ -324,6 +325,29 @@ html[dir=rtl] .t i{background:linear-gradient(270deg,#1f9c57,var(--acc))}
   <p class="sub"><span class="en">Filled diamonds are certificates; outlined ones are competition participation.</span><span class="ar">المعيّن الممتلئ شهادة، والمفرّغ مشاركة في مسابقة.</span></p>
   <div id="cl"></div>
 </div></section>
+<style>
+.gg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.gi{margin:0;background:var(--bg)}
+.gi figcaption{padding:14px 18px 16px;border-top:1px solid var(--line)}
+.gi b{display:block;font-size:16px;line-height:1.35}
+.gi small{color:var(--dim);font-size:14px}
+@media(min-width:901px){.gi:first-child{grid-area:span 2/span 2}.gi:first-child .cv{flex:1;aspect-ratio:auto;min-height:0;position:relative}.gi:first-child img{position:absolute;inset:0}}
+@media(max-width:900px){.gg{grid-template-columns:repeat(2,minmax(0,1fr))}.gi:first-child,.gi:last-child{grid-column:1/-1}}
+@media(max-width:600px){.gg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="gallery"><div class="wrap">
+  <h2><span class="en">Gallery</span><span class="ar">معرض الصور</span></h2>
+  <p class="sub"><span class="en">Photos from competitions, training and events.</span><span class="ar">صور من المسابقات والتدريب والفعاليات.</span></p>
+  <div class="gg">
+    <figure class="cc gi"><a class="cv" href="gallery/pcsai.webp" data-name="PCSAI 2026"><img src="gallery/pcsai-sm.webp" alt="PCSAI 2026" loading="lazy" decoding="async" style="object-position:50% 100%"></a><figcaption><b><span class="en">1st place nationally — PCSAI 2026</span><span class="ar">المركز الأول وطنياً — PCSAI 2026</span></b><small><span class="en">Cybersecurity &amp; AI conference, Birzeit, with the AR-PhishXAI project</span><span class="ar">مؤتمر الأمن السيبراني والذكاء الاصطناعي، بيرزيت، بمشروع AR-PhishXAI</span></small></figcaption></figure>
+    <figure class="cc gi"><a class="cv" href="gallery/birzeitctf.webp" data-name="BirzeitCTF 2026"><img src="gallery/birzeitctf-sm.webp" alt="BirzeitCTF 2026" loading="lazy" decoding="async" style="object-position:50% 50%"></a><figcaption><b>BirzeitCTF 2026</b><small><span class="en">National, with team HU_Cyber</span><span class="ar">على المستوى الوطني مع فريق HU_Cyber</span></small></figcaption></figure>
+    <figure class="cc gi"><a class="cv" href="gallery/eng4you.webp" data-name="Eng4You Bootcamp"><img src="gallery/eng4you-sm.webp" alt="Eng4You Bootcamp" loading="lazy" decoding="async" style="object-position:50% 30%"></a><figcaption><b><span class="en">Eng4You Bootcamp — SOC project</span><span class="ar">معسكر Eng4You — مشروع SOC</span></b><small><span class="en">1st place</span><span class="ar">المركز الأول</span></small></figcaption></figure>
+    <figure class="cc gi"><a class="cv" href="gallery/awareness-day.webp" data-name="Cybersecurity awareness day"><img src="gallery/awareness-day-sm.webp" alt="Cybersecurity awareness day" loading="lazy" decoding="async" style="object-position:50% 50%"></a><figcaption><b><span class="en">Cybersecurity awareness speaker</span><span class="ar">متحدث في التوعية بالأمن السيبراني</span></b><small><span class="en">Hebron University · College of IT</span><span class="ar">جامعة الخليل · كلية تكنولوجيا المعلومات</span></small></figcaption></figure>
+    <figure class="cc gi"><a class="cv" href="gallery/pre-ctf-training.webp" data-name="Pre-CTF Security Foundation"><img src="gallery/pre-ctf-training-sm.webp" alt="Pre-CTF Security Foundation" loading="lazy" decoding="async" style="object-position:50% 58%"></a><figcaption><b><span class="en">Trainer — Pre-CTF Security Foundation</span><span class="ar">مدرّب — برنامج Pre-CTF Security Foundation</span></b><small>QM Cyber Code × ITC</small></figcaption></figure>
+    <figure class="cc gi"><a class="cv" href="gallery/ainac.webp" data-name="AINAC Challenges Hackathon 2026"><img src="gallery/ainac-sm.webp" alt="AINAC Challenges Hackathon 2026" loading="lazy" decoding="async" style="object-position:50% 12%"></a><figcaption><b>AINAC Challenges Hackathon 2026</b><small><span class="en">Participant</span><span class="ar">مشارك</span></small></figcaption></figure>
+  </div>
+</div></section>
+
 <dialog id="lb" aria-labelledby="lbt"><div class="bar"><i></i><i></i><i></i><span id="lbt"></span><button class="nb" id="lbx" type="button" aria-label="Close">✕</button></div><img id="lbi" alt=""></dialog>
 
 <style>
@@ -370,8 +394,8 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font:13px var
     {n:'JPT Certificate',o:'CyFlag',img:'cyflag-jpt'},
     {n:'Introduction to Cybersecurity',o:'Cisco',img:'cisco-intro'},
     {n:'SEC401 Demo – Security Essentials',o:'SANS Institute',d:'Jun 2026',img:'sans-sec401'},
-    {n:'Cybersecurity Essentials for Students and Future Professionals',o:'Eng4You',d:'Aug 2026'},
-    {n:'AINC Challenges Hackathon 2026',o:{en:'Participant — idea: converting written and spoken Arabic dialects to MSA',ar:'مشارك — فكرة: تحويل اللهجات العربية المكتوبة والمنطوقة إلى الفصحى'},d:'2026',p:true},
+    {n:'Cybersecurity Essentials for Students and Future Professionals',o:'Eng4You',d:'Aug 2026',img:'eng4you'},
+    {n:'AINAC Challenges Hackathon 2026',o:{en:'Participant — idea: converting written and spoken Arabic dialects to MSA',ar:'مشارك — فكرة: تحويل اللهجات العربية المكتوبة والمنطوقة إلى الفصحى'},d:'2026',p:true,img:'ainac'},
     {n:'Webinar: Getting Started in Networking and Cybersecurity',o:'The Hope International Company',d:'Jul 2026',img:'hope-networking'},
     {n:'Webinar: ASP.NET & Ethical Hacking',o:'The Hope International Company',d:'Aug 2025',img:'hope-ethical-hacking'},
     {n:'MetaCTF Flash CTF – December 2025',o:'MetaCTF',d:'Dec 2025',p:true,img:'metactf-dec-2025'},
@@ -412,10 +436,10 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font:13px var
       im.loading='lazy';im.decoding='async';im.alt=(ar?'عرض الشهادة: ':'View certificate: ')+c.n;im.src='certs/'+c.img+'-sm.webp';
       a.append(im);card.append(a,row);pics.append(card);
     });
-    certBox.replaceChildren(pics,rows);
+    certBox.replaceChildren(pics,...(rows.children.length?[rows]:[]));
   };
   const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');
-  certBox.addEventListener('click',e=>{
+  document.addEventListener('click',e=>{
     const a=e.target.closest('.cv');
     if(!a||!lb.showModal||e.ctrlKey||e.metaKey||e.shiftKey)return;
     e.preventDefault();
@@ -469,6 +493,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font:13px var
 
 .rv{opacity:0;translate:0 28px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1),transform .2s ease-out;transition-delay:var(--d,0s),var(--d,0s),0s}
 .rv.in{opacity:1;translate:none}
+.gi.rv{transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1),transform .2s,border-color .2s,box-shadow .2s;transition-delay:var(--d,0s),var(--d,0s),0s,0s,0s}
 
 .gx{position:relative;display:inline-block}
 .gx::before,.gx::after{content:attr(data-t);content:attr(data-t) / "";position:absolute;inset:0;opacity:0;pointer-events:none}
@@ -554,7 +579,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font:13px var
       }
     },{rootMargin:'0px 0px -8% 0px'});
     // #rank and #cl are observed whole: their rows are rebuilt on every language switch.
-    $$('section h2,section .sub,.a,#rank,.note,.card,.sg,.st,#cl,.contact .cta').forEach(x=>{x.classList.add('rv');io.observe(x)});
+    $$('section h2,section .sub,.a,#rank,.note,.card,.sg,.st,#cl,.gi,.contact .cta').forEach(x=>{x.classList.add('rv');io.observe(x)});
   });
 
   /* ---- name glitch ---- */
