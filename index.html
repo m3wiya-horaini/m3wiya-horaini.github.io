@@ -305,12 +305,26 @@ html[dir=rtl] .t i{background:linear-gradient(270deg,#1f9c57,var(--acc))}
 .ce b{display:block;font-size:16px;line-height:1.35}
 .ce small{color:var(--dim);font-size:14px;display:block}
 .ce time{font:13px var(--mono);color:var(--dim);white-space:nowrap}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+.cc{display:flex;flex-direction:column;background:var(--pan);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .2s,box-shadow .2s,transform .2s}
+.cc:hover{border-color:#2f7a50;box-shadow:0 24px 60px -30px rgba(61,252,139,.45);transform:translateY(-3px)}
+.cc .ce{flex:1;background:none;border:0;border-top:1px solid var(--line);border-radius:0}
+.cv{display:block;aspect-ratio:3/2;overflow:hidden;background:#050806;cursor:zoom-in}
+.cv:focus-visible{outline-offset:-3px}
+.cv img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:brightness(.82);transition:filter .25s,transform .4s}
+.cc:hover img,.cv:focus-visible img{filter:none;transform:scale(1.03)}
+#lb{border:1px solid #23392d;border-radius:14px;padding:0;background:#050806;color:var(--ink);width:fit-content;max-width:min(94vw,1100px);max-height:94vh;max-height:94dvh;overflow:hidden}
+#lb::backdrop{background:rgba(3,6,4,.86);backdrop-filter:blur(4px)}
+#lb .bar{direction:ltr;padding-block:6px}
+#lb .bar span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lb img{display:block;margin:auto;max-width:100%;width:auto;height:auto;max-height:calc(94vh - 60px);max-height:calc(94dvh - 60px)}
 </style>
 <section class="band" id="certs"><div class="wrap">
   <h2><span class="en">Certifications &amp; participation</span><span class="ar">الشهادات والمشاركات</span></h2>
   <p class="sub"><span class="en">Filled diamonds are certificates; outlined ones are competition participation.</span><span class="ar">المعيّن الممتلئ شهادة، والمفرّغ مشاركة في مسابقة.</span></p>
-  <div class="cl" id="cl"></div>
+  <div id="cl"></div>
 </div></section>
+<dialog id="lb" aria-labelledby="lbt"><div class="bar"><i></i><i></i><i></i><span id="lbt"></span><button class="nb" id="lbx" type="button" aria-label="Close">✕</button></div><img id="lbi" alt=""></dialog>
 
 <style>
 .contact{background:linear-gradient(180deg,var(--bg),#081510);border-top:1px solid var(--line);text-align:center}
@@ -351,13 +365,17 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font:13px var
     {name:'SkillbitCTF',pos:68,of:1500,plus:true}
   ];
   const certs=[
-    {n:'Certificate of Completion – University Practical Training',o:'CyStack',d:'Dec 2026',id:'COMP-MKX8FK7L-TVL4R'},
-    {n:'Certified Cybersecurity Foundations',o:'Hackviser',d:'Jul 2026',id:'HV-CORE-HDD4P4WZ'},
-    {n:'JPT Certificate',o:'CyFlag'},
-    {n:'Introduction to Cybersecurity',o:'Cisco'},
-    {n:'SEC401 Demo – Security Essentials',o:'SANS Institute',d:'Jun 2026'},
+    {n:'Certificate of Completion – University Practical Training',o:'CyStack',d:'Dec 2026',id:'COMP-MXK8FK7L-TVL4R',img:'cystack'},
+    {n:'Certified Cybersecurity Foundations',o:'Hackviser',d:'Jul 2026',id:'HV-CORE-HDD4P4WZ',img:'hackviser-core'},
+    {n:'JPT Certificate',o:'CyFlag',img:'cyflag-jpt'},
+    {n:'Introduction to Cybersecurity',o:'Cisco',img:'cisco-intro'},
+    {n:'SEC401 Demo – Security Essentials',o:'SANS Institute',d:'Jun 2026',img:'sans-sec401'},
     {n:'Cybersecurity Essentials for Students and Future Professionals',o:'Eng4You',d:'Aug 2026'},
-    {n:'AINC Challenges Hackathon 2026',o:{en:'Participant — idea: converting written and spoken Arabic dialects to MSA',ar:'مشارك — فكرة: تحويل اللهجات العربية المكتوبة والمنطوقة إلى الفصحى'},d:'2026',p:true}
+    {n:'AINC Challenges Hackathon 2026',o:{en:'Participant — idea: converting written and spoken Arabic dialects to MSA',ar:'مشارك — فكرة: تحويل اللهجات العربية المكتوبة والمنطوقة إلى الفصحى'},d:'2026',p:true},
+    {n:'Webinar: Getting Started in Networking and Cybersecurity',o:'The Hope International Company',d:'Jul 2026',img:'hope-networking'},
+    {n:'Webinar: ASP.NET & Ethical Hacking',o:'The Hope International Company',d:'Aug 2025',img:'hope-ethical-hacking'},
+    {n:'MetaCTF Flash CTF – December 2025',o:'MetaCTF',d:'Dec 2025',p:true,img:'metactf-dec-2025'},
+    {n:'NexHunt CTF',o:'Nexus Security Club · Cascroot',p:true,img:'nexhunt-ctf'}
   ];
 
   const rankBox=document.getElementById('rank');
@@ -378,7 +396,8 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font:13px var
   const certBox=document.getElementById('cl');
   const drawCerts=()=>{
     const ar=root.lang==='ar';
-    certBox.replaceChildren(...certs.map(c=>{
+    const pics=el('div','cg'),rows=el('div','cl');
+    certs.forEach(c=>{
       const row=el('div','ce'+(c.p?' p':''));
       const txt=el('div');
       const b=el('b',null,c.n);b.dir='ltr';b.style.textAlign='start';
@@ -386,9 +405,25 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font:13px var
       const s=el('small',null,org+(c.id?' · ID '+c.id:''));
       txt.append(b,s);
       row.append(el('span','d'),txt,el('time','ltr',c.d||''));
-      return row;
-    }));
+      if(!c.img){rows.append(row);return}
+      // A plain link to the image, so it still opens where <dialog> is missing.
+      const card=el('div','cc'),a=el('a','cv'),im=el('img');
+      a.href='certs/'+c.img+'.webp';a.dataset.name=c.n;
+      im.loading='lazy';im.decoding='async';im.alt=(ar?'عرض الشهادة: ':'View certificate: ')+c.n;im.src='certs/'+c.img+'-sm.webp';
+      a.append(im);card.append(a,row);pics.append(card);
+    });
+    certBox.replaceChildren(pics,rows);
   };
+  const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');
+  certBox.addEventListener('click',e=>{
+    const a=e.target.closest('.cv');
+    if(!a||!lb.showModal||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    e.preventDefault();
+    lbi.src=a.href;lbi.alt=a.dataset.name;document.getElementById('lbt').textContent=a.dataset.name;
+    lb.showModal();
+  });
+  lb.addEventListener('click',e=>{if(e.target===lb||e.target.closest('#lbx'))lb.close()});
+  lb.addEventListener('close',()=>lbi.removeAttribute('src'));
 
   const set=l=>{
     root.lang=l;root.dir=l==='ar'?'rtl':'ltr';
@@ -517,7 +552,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font:13px var
         if(x.matches('.a'))countAward(x.querySelector('b'));
         if(x.id==='rank')countRanks(x);
       }
-    },{threshold:.1});
+    },{rootMargin:'0px 0px -8% 0px'});
     // #rank and #cl are observed whole: their rows are rebuilt on every language switch.
     $$('section h2,section .sub,.a,#rank,.note,.card,.sg,.st,#cl,.contact .cta').forEach(x=>{x.classList.add('rv');io.observe(x)});
   });
