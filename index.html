@@ -529,6 +529,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font:13px var
 .fx-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
 .fx-cv.on{opacity:1}
 .hero.gl .term{background:rgba(5,8,6,.84)}
+.hero.gl{touch-action:pan-y pinch-zoom} /* sideways swipes turn the globe */
 .hero.gl .bar{background:rgba(12,20,16,.9)}
 @media(max-width:900px){.hero .fx-cv.on{opacity:.9}.hero h1,.hero .hi,.hero .lead{text-shadow:0 0 14px #070b09,0 0 4px #070b09,0 1px 2px #070b09}}
 @media(max-width:600px){.term pre{font-size:11px;padding:16px 12px 18px}}
@@ -643,6 +644,7 @@ html[dir=rtl] .tin input:placeholder-shown{direction:rtl;text-align:left}
 #bot.sleep .zz{animation:zz 2.4s ease-out infinite}
 @keyframes zz{0%{opacity:0;transform:none}30%{opacity:1}100%{opacity:0;transform:translate(9px,-15px)}}
 #bot .say{position:absolute;bottom:calc(100% + 9px);width:max-content;max-width:min(230px,62vw);display:flex;align-items:flex-start;gap:4px;padding:8px 6px 8px 12px;border:1px solid #2f7a50;border-radius:12px;background:#0a1610;color:var(--ink);font:500 14px/1.5 var(--sans);box-shadow:0 12px 30px -10px #000;opacity:0;visibility:hidden;translate:0 6px;transition:opacity .2s,translate .2s,visibility .2s}
+#bot .say:not(.on){max-width:52px;max-height:40px;overflow:hidden}
 #bot .say[dir=rtl]{padding:8px 12px 8px 6px}
 #bot .say.on{opacity:1;visibility:visible;translate:none}
 #bot .say.on button{pointer-events:auto}
@@ -1137,7 +1139,7 @@ html[dir=rtl] .tin input:placeholder-shown{direction:rtl;text-align:left}
       put(fx,fy);
       const f=n=>{
         const p=clamp((n-t0)/ms,0,1),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
-        put(fx+(goal.x-fx)*e,fy+(goal.y-fy)*e-Math.sin(Math.PI*p)*arc);
+        put(fx+(goal.x-fx)*e,fy+(goal.y-fy)*e-Math.sin(Math.PI*p)*arc);side();
         if(p<1){flight=requestAnimationFrame(f);return}
         flight=0;bot.classList.remove('jump');bot.querySelector('svg').style.transform='';pose('land',340);side();greet();move();
       };
@@ -1267,17 +1269,32 @@ html[dir=rtl] .tin input:placeholder-shown{direction:rtl;text-align:left}
     const home=nodes.map(p=>p.clone()),links=nodes.map(()=>[]),lift=new Float32Array(N),pulses=[];
     edges.forEach(e=>{links[e[2]].push(e[3]);links[e[3]].push(e[2])});
     const ray=new T.Raycaster(),inv=new T.Matrix4(),pt=new T.Vector2(),near=new T.Vector3(),want=new T.Vector3();
-    let at=null,awake=false,rush=0,lastY=scrollY;
+    let at=null,awake=false,rush=0,lastY=scrollY,rest=false,until=0,grip=null,flick=0,kick=0;
+    const wake=()=>{until=performance.now()+3500};
     const cast=(x,y)=>{
       const r=hero.getBoundingClientRect();
       ray.setFromCamera(pt.set((x-r.left)/r.width*2-1,1-(y-r.top)/r.height*2),cam);
       return ray.ray.applyMatrix4(inv.copy(net.matrixWorld).invert());
     };
-    hero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')at=[e.clientX,e.clientY]},{passive:true});
+    hero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')wake(),at=[e.clientX,e.clientY]},{passive:true});
     hero.addEventListener('pointerleave',()=>{at=null});
+    // Touch: the nodes under the finger react, a sideways swipe turns the globe and it keeps gliding.
+    hero.addEventListener('pointerdown',e=>{
+      if(e.pointerType==='mouse'||!e.isPrimary||calm.matches||e.target.closest('.term'))return;
+      grip={id:e.pointerId,x:e.clientX,t:e.timeStamp};flick=0;at=[e.clientX,e.clientY];wake();
+    },{passive:true});
+    addEventListener('pointermove',e=>{
+      if(!grip||e.pointerId!==grip.id)return;
+      const turn=(e.clientX-grip.x)*.009,gap=Math.max(e.timeStamp-grip.t,8)/1000;
+      spin+=turn;flick=clamp(flick*.5+turn/gap*.5,-7,7);
+      grip.x=e.clientX;grip.t=e.timeStamp;at=[e.clientX,e.clientY];wake();
+    },{passive:true});
+    const drop=e=>{if(!grip||e.pointerId!==grip.id)return;if(e.type==='pointercancel'||e.timeStamp-grip.t>120)flick=0;grip=null;at=null};
+    addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
     addEventListener('scroll',()=>{rush=Math.min(rush+Math.abs(scrollY-lastY)*.02,9);lastY=scrollY},{passive:true});
     hero.addEventListener('click',e=>{
       if(calm.matches||e.target.closest('a,button,input,.term'))return;
+      wake();if(small){kick=1;rush=Math.min(rush+5,9)}
       const line=cast(e.clientX,e.clientY);let first=0,best=9;
       home.forEach((p,i)=>{
         line.closestPointToPoint(p,near);
@@ -1291,7 +1308,7 @@ html[dir=rtl] .tin input:placeholder-shown{direction:rtl;text-align:left}
     const react=dt=>{
       for(let k=pulses.length;k--;){pulses[k].t+=dt;if(pulses[k].t>2.4)pulses.splice(k,1)}
       if(!at&&!pulses.length&&!awake)return;
-      const line=at&&cast(...at),ease=1-Math.exp(-dt*7),R=.4;let busy=false;
+      const line=at&&cast(...at),ease=1-Math.exp(-dt*7),R=small?.6:.4;let busy=false;
       const np=nodeGeo.attributes.position,nc=nodeGeo.attributes.color,lp=lineGeo.attributes.position,lc=lineGeo.attributes.color;
       nodes.forEach((p,i)=>{
         let g=0;want.copy(home[i]);
@@ -1303,8 +1320,8 @@ html[dir=rtl] .tin input:placeholder-shown{direction:rtl;text-align:left}
         p.lerp(want,ease);
         lift[i]+=(g-lift[i])*ease;
         let l=lift[i];
-        for(const u of pulses)if(u.hop[i]>=0){const w=u.t*7-u.hop[i];l+=Math.exp(-w*w*1.4)*Math.exp(-u.hop[i]*.12)*1.3}
-        l=Math.min(l,1.3);
+        for(const u of pulses)if(u.hop[i]>=0){const w=u.t*7-u.hop[i];l+=Math.exp(-w*w*(small?.7:1.4))*Math.exp(-u.hop[i]*.12)*(small?2:1.3)}
+        l=Math.min(l,small?1.8:1.3);
         if(l>.004||p.distanceToSquared(home[i])>1e-7)busy=true;
         np.setXYZ(i,p.x,p.y,p.z);
         nc.setXYZ(i,base[0]+l*1.1,base[1]+l*.8,base[2]+l*1.1);
@@ -1323,7 +1340,7 @@ html[dir=rtl] .tin input:placeholder-shown{direction:rtl;text-align:left}
     const dust=new T.Points(geo(dustPos),glow(0x3dfc8b,.6));dust.frustumCulled=false;
     scene.add(net,dust);
 
-    let cx=0,goal=0,viewW=1,viewH=1,spin=0,time=0,mx=0,my=0,sx=0,sy=0;
+    let R0=1,cx=0,goal=0,viewW=1,viewH=1,spin=0,time=0,mx=0,my=0,sx=0,sy=0;
     const pose=()=>{
       net.position.x=cx+sx*.18;
       net.rotation.set(.3+sy*.3,spin+sx*.5,.12);
@@ -1342,7 +1359,7 @@ html[dir=rtl] .tin input:placeholder-shown{direction:rtl;text-align:left}
       // Phone: centre the globe on the name, wherever the layout puts it.
       const h1=hero.querySelector('h1'),hr=hero.getBoundingClientRect(),nr=h1.getBoundingClientRect();
       const ny=(nr.top+nr.height/2-hr.top)/h;
-      net.scale.setScalar(R);net.position.y=wide?0:viewH*(.5-ny);
+      R0=R;net.scale.setScalar(R);net.position.y=wide?0:viewH*(.5-ny);
       nodeMat.size=R*.085;packMat.size=R*.13;dust.material.size=wide?.07:.045;
       dust.scale.set(viewW*.62,viewH*.62,2);
       aim();cx=goal;pose();
@@ -1353,10 +1370,13 @@ html[dir=rtl] .tin input:placeholder-shown{direction:rtl;text-align:left}
     addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1}},{passive:true});
 
     let lost=false,frames=0,spent=0;
-    const stop=runWhenSeen(hero,raw=>{
-      if(lost)return;
+    runWhenSeen(hero,raw=>{
+      if(lost||rest&&performance.now()>until)return;
       const dt=Math.min(raw,.05),ease=1-Math.exp(-dt*4);
       time+=dt;spin+=dt*.12*(1+rush);rush*=Math.exp(-dt*2);
+      if(!grip){spin+=flick*dt;flick*=Math.exp(-dt*1.6)}
+      if(kick){kick=kick>.01?kick*Math.exp(-dt*4):0;net.scale.setScalar(R0*(1+kick*.07));nodeMat.size=R0*.085*(1+kick*.9);lineMat.opacity=.34+kick*.4}
+     
       sx+=(mx-sx)*ease;sy+=(my-sy)*ease;cx+=(goal-cx)*ease;
       const a=dust.geometry.attributes.position;
       for(let i=0;i<M;i++){
@@ -1365,10 +1385,10 @@ html[dir=rtl] .tin input:placeholder-shown{direction:rtl;text-align:left}
       }
       a.needsUpdate=true;
       react(dt);movePackets(dt);pose();
-      // Slow device: drop to 1x resolution first, then settle on a still image.
-      if(raw<.5){frames++;spent+=raw}
+      // Slow device: drop to 1x resolution first, then rest, and wake for a few seconds when touched.
+      if(raw<.5&&!rest){frames++;spent+=raw}
       if(frames===90){
-        if(spent/frames>.045){if(ratio>1){ratio=1;fit()}else stop()}
+        if(spent/frames>.045){if(ratio>1){ratio=1;fit()}else rest=true}
         frames=spent=0;
       }
     });
