@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#070b09;--pan:#0d1511;--line:#1c2b23;--ink:#d9e8de;--dim:#8aa595;--acc:#3dfc8b;--acc2:#7fd8ff;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;--sans:'Space Grotesk','IBM Plex Sans Arabic',system-ui,sans-serif}
+:root{color-scheme:dark;--bg:#070b09;--pan:#0d1511;--line:#1c2b23;--ink:#d9e8de;--dim:#8aa595;--acc:#3dfc8b;--acc2:#7fd8ff;--mono:'JetBrains Mono','IBM Plex Sans Arabic',ui-monospace,Consolas,monospace;--sans:'Space Grotesk','IBM Plex Sans Arabic',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
@@ -33,6 +33,9 @@ html[lang=ar] h2,html[lang=ar] h3{font-family:'IBM Plex Sans Arabic',sans-serif}
 .alt{background:var(--pan);border-block:1px solid var(--line)}
 .wrap{max-width:1240px;margin:auto}
 .ltr{direction:ltr;unicode-bidi:isolate}
+.cmd{font:600 15px var(--mono);color:var(--acc);margin:0 0 10px;direction:ltr;text-align:left}
+html[dir=rtl] :is(.cmd,.hi,.st .w,.st .org,.facts dd,.a b){text-align:right}
+.contact .cmd{text-align:center!important}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -47,6 +50,9 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
 .links{display:flex;gap:18px;flex-wrap:wrap}
 .links a{color:var(--dim);text-decoration:none;font-size:15px}
 .links a:hover{color:var(--ink)}
+.links a.now{color:var(--acc);text-shadow:0 0 14px rgba(61,252,139,.5)}
+#prog{position:absolute;top:0;left:0;right:0;height:3px;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#1f9c57,var(--acc));box-shadow:0 0 12px var(--acc);pointer-events:none}
+html[dir=rtl] #prog{transform-origin:right;background:linear-gradient(270deg,#1f9c57,var(--acc))}
 .nb{font:600 15px var(--mono);background:var(--pan);color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
 .nb:hover{border-color:var(--acc)}
 #menu{display:none}
@@ -150,7 +156,8 @@ html[lang=ar] h1{font-family:'IBM Plex Sans Arabic',sans-serif;line-height:1.2}
     <img src="photo.jpg" width="720" height="960" alt="Moawiya Horini" loading="lazy">
   </figure>
   <div>
-    <h2><span class="en">About me</span><span class="ar">نبذة عني</span></h2>
+    <p class="cmd" aria-hidden="true">$ cat about.md</p>
+  <h2><span class="en">About me</span><span class="ar">نبذة عني</span></h2>
     <p class="lead2">
       <span class="en">Third-year Cybersecurity student at Hebron University with hands-on experience in web application testing, Splunk-based security monitoring and CTF problem-solving. I led the team behind the award-winning AR-PhishXAI project, placed third with HU_Cyber at BirzeitCTF 2026, and train students in Web Security and Cryptography through QM Cyber Code and the university IT club.</span>
       <span class="ar">طالب سنة ثالثة أمن سيبراني في جامعة الخليل، لديّ خبرة عملية في اختبار تطبيقات الويب، والمراقبة الأمنية باستخدام Splunk، وحل تحديات CTF. قدت فريق مشروع AR-PhishXAI الحائز على المركز الأول، وحللت ثالثاً مع فريق HU_Cyber في BirzeitCTF 2026، وأدرّب الطلاب في Web Security وCryptography من خلال QM Cyber Code ونادي كلية تكنولوجيا المعلومات.</span>
@@ -172,6 +179,10 @@ html[lang=ar] h1{font-family:'IBM Plex Sans Arabic',sans-serif;line-height:1.2}
 .a.top b{color:var(--acc)}
 .a h3{margin:0;font:700 17px/1.3 var(--sans)}
 .a small{color:var(--dim);font-size:14.5px}
+.a.star{position:relative;overflow:hidden;isolation:isolate;justify-content:flex-end;min-height:300px;background:#07140d}
+.a.star img{position:absolute;z-index:-2;top:-318px;left:50%;width:1010px;max-width:none;transform:translateX(-50%)}
+.a.star::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#07140d 36%,rgba(7,20,13,.62) 58%,rgba(7,20,13,.12))}
+@media(min-width:901px){.aw{grid-template-columns:1.5fr 1fr 1fr}.a.star{grid-row:span 2}.a.star b{font-size:76px}.a.star h3{font-size:24px}.a:last-child{grid-column:span 2}}
 .rank{margin-top:34px;display:grid;gap:16px}
 .rh{font:600 15px var(--mono);color:var(--dim);margin:0 0 2px}
 .r{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:14px;align-items:center;font-size:15px}
@@ -183,10 +194,11 @@ html[dir=rtl] .t i{background:linear-gradient(270deg,#1f9c57,var(--acc))}
 .note{color:var(--dim);font-size:14px;margin:14px 0 0}
 </style>
 <section class="band alt" id="wins"><div class="wrap">
+  <p class="cmd" aria-hidden="true">$ cat achievements.log</p>
   <h2><span class="en">Achievements &amp; CTF rankings</span><span class="ar">الإنجازات وترتيب المسابقات</span></h2>
   <p class="sub"><span class="en">Awards from national competitions and bootcamps, plus results from international CTFs.</span><span class="ar">جوائز من مسابقات ومعسكرات تدريبية وطنية، ونتائج من مسابقات CTF دولية.</span></p>
   <div class="aw">
-    <div class="a top"><b>#1</b><h3><span class="en">National — PCSAI 2026</span><span class="ar">المركز الأول وطنياً — PCSAI 2026</span></h3><small><span class="en">Cybersecurity &amp; AI conference, Birzeit, with the AR-PhishXAI project. Award included a ticket to Black Hat Riyadh 2026</span><span class="ar">مؤتمر الأمن السيبراني والذكاء الاصطناعي، بيرزيت، بمشروع AR-PhishXAI. الجائزة شملت تذكرة لحضور Black Hat الرياض 2026</span></small></div>
+    <div class="a top star"><img src="gallery/pcsai-sm.webp" alt="" loading="lazy" decoding="async"><b>#1</b><h3><span class="en">National — PCSAI 2026</span><span class="ar">المركز الأول وطنياً — PCSAI 2026</span></h3><small><span class="en">Cybersecurity &amp; AI conference, Birzeit, with the AR-PhishXAI project. Award included a ticket to Black Hat Riyadh 2026</span><span class="ar">مؤتمر الأمن السيبراني والذكاء الاصطناعي، بيرزيت، بمشروع AR-PhishXAI. الجائزة شملت تذكرة لحضور Black Hat الرياض 2026</span></small></div>
     <div class="a top"><b>#1</b><h3><span class="en">Eng4You Bootcamp — SOC project</span><span class="ar">معسكر Eng4You — مشروع SOC</span></h3><small><span class="en">Built and monitored a full SOC lab with Splunk and pfSense</span><span class="ar">بناء ومراقبة بيئة SOC كاملة باستخدام Splunk وpfSense</span></small></div>
     <div class="a"><b>#3</b><h3>BirzeitCTF 2026</h3><small><span class="en">National, with team HU_Cyber — 3,854 points</span><span class="ar">على المستوى الوطني مع فريق HU_Cyber — 3,854 نقطة</span></small></div>
     <div class="a"><b>270+</b><h3><span class="en">Hands-on labs</span><span class="ar">مختبر عملي</span></h3><small><span class="en">Solved across practice platforms, mostly web exploitation</span><span class="ar">محلولة على منصات التدريب، أغلبها في استغلال الويب</span></small></div>
@@ -221,10 +233,12 @@ html[dir=rtl] .t i{background:linear-gradient(270deg,#1f9c57,var(--acc))}
 
 <style>
 .sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
-.sg{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px}
+.sg{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:20px}
+@media(min-width:1101px){.sk{grid-template-columns:repeat(4,minmax(0,1fr))}.sg:first-child{grid-column:span 2}}
 .sg h3{margin:0 0 12px;font:700 17px/1.3 var(--sans);color:var(--acc)}
 </style>
-<section class="band alt" id="skills"><div class="wrap">
+<section class="band" id="skills"><div class="wrap">
+  <p class="cmd" aria-hidden="true">$ ls skills/</p>
   <h2><span class="en">Technical skills</span><span class="ar">المهارات التقنية</span></h2>
   <p class="sub"><span class="en">Grouped by area, limited to what I use in my projects, labs and CTFs.</span><span class="ar">مقسّمة حسب المجال، وتقتصر على ما أستخدمه فعلاً في مشاريعي ومختبراتي ومسابقاتي.</span></p>
   <div class="sk">
@@ -243,6 +257,18 @@ html[dir=rtl] .t i{background:linear-gradient(270deg,#1f9c57,var(--acc))}
 .st{position:relative;padding-block:0 32px;padding-inline:28px 0}
 .st::before{content:"";position:absolute;inset-inline-start:-9px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
 .st.up::before{border-style:dashed;border-color:var(--acc2)}
+@media(min-width:901px){
+  #exp .tl{border:0;margin:0;grid-template-columns:1fr 1fr;gap:18px}
+  #exp .st{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:26px}
+  #exp .st::before{display:none}
+  .two{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:56px}
+}
+.side{display:grid;gap:18px;align-content:start}
+@media(max-width:900px){.side{display:none}}
+.side figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--pan)}
+.side .bar{direction:ltr;padding:9px 14px}
+.side .bar i{width:10px;height:10px}
+.side .cv{aspect-ratio:4/3}
 .st .w{font:13px var(--mono);color:var(--acc2);display:block;margin-bottom:4px}
 .st h3{margin:0 0 4px;font:700 20px/1.3 var(--sans)}
 .st .org{font:600 15px var(--mono);color:var(--acc);margin:0 0 8px}
@@ -250,7 +276,8 @@ html[dir=rtl] .t i{background:linear-gradient(270deg,#1f9c57,var(--acc))}
 .st ul{margin:8px 0 0;padding-inline-start:20px;color:var(--ink);font-size:15.5px;max-width:66ch}
 .tag{display:inline-block;font:600 12.5px var(--mono);color:#04130a;background:var(--acc2);padding:2px 8px;border-radius:5px;margin-inline-start:8px;vertical-align:3px}
 </style>
-<section class="band" id="exp"><div class="wrap">
+<section class="band alt" id="exp"><div class="wrap">
+  <p class="cmd" aria-hidden="true">$ cat experience.log</p>
   <h2><span class="en">Experience</span><span class="ar">الخبرات</span></h2>
   <p class="sub"><span class="en">Professional training and volunteer work.</span><span class="ar">التدريب المهني والعمل التطوعي.</span></p>
   <div class="tl">
@@ -270,9 +297,11 @@ html[dir=rtl] .t i{background:linear-gradient(270deg,#1f9c57,var(--acc))}
   </div>
 </div></section>
 
-<section class="band alt" id="teach"><div class="wrap">
+<section class="band" id="teach"><div class="wrap">
+  <p class="cmd" aria-hidden="true">$ cat teaching.md</p>
   <h2><span class="en">Teaching &amp; community</span><span class="ar">التدريب والعمل المجتمعي</span></h2>
   <p class="sub"><span class="en">Making cybersecurity accessible in Arabic, from Instagram reels to a university training program.</span><span class="ar">جعل الأمن السيبراني متاحاً بالعربية، من فيديوهات إنستغرام إلى برنامج تدريبي جامعي.</span></p>
+  <div class="two">
   <div class="tl">
     <div class="st"><span class="w ltr">QM Cyber Code</span>
       <h3><span class="en">Co-founder, trainer &amp; content developer</span><span class="ar">شريك مؤسس، مدرّب ومطوّر محتوى</span></h3>
@@ -283,37 +312,42 @@ html[dir=rtl] .t i{background:linear-gradient(270deg,#1f9c57,var(--acc))}
         <li><span class="en">Designing curricula and hands-on tasks</span><span class="ar">تصميم المناهج والمهام العملية</span></li>
         <li><span class="en">Delivering CTF workshops</span><span class="ar">تقديم ورشات CTF</span></li>
       </ul>
-      <p style="margin-top:12px"><a class="btn" href="https://www.instagram.com/qm_cyber_code/" target="_blank" rel="noopener">@qm_cyber_code ↗</a></p>
+      <p style="margin-top:12px"><a class="btn" href="https://www.instagram.com/qm_cyber_code/" target="_blank" rel="noopener"><bdi dir="ltr">@qm_cyber_code</bdi> ↗</a></p>
     </div>
     <div class="st"><span class="w ltr">2026 · QM Cyber Code × ITC · Hebron University</span>
       <h3><span class="en">Trainer — Pre-CTF Security Foundation</span><span class="ar">مدرّب — برنامج Pre-CTF Security Foundation</span></h3>
       <p class="en">A university training program for beginner-to-intermediate students. I teach Web Security and Cryptography and design the course content and practical challenges.</p>
       <p class="ar">برنامج تدريبي جامعي للطلاب المبتدئين والمتوسطين. أدرّس Web Security وCryptography، وأشارك في تصميم المحتوى والتحديات العملية.</p>
-      <ul><li><span class="en">Chapter-based slide decks, from CTF methodology to IDOR, SQLi, XSS, CSRF and XXE</span><span class="ar">فصول على شكل عروض، من منهجية الـ CTF حتى IDOR وSQLi وXSS وCSRF وXXE</span></li><li><span class="en">30 practical tasks with QMCTF{...} flags</span><span class="ar">30 مهمة عملية بأعلام QMCTF{...}</span></li></ul>
+      <ul><li><span class="en">Chapter-based slide decks, from CTF methodology to IDOR, SQLi, XSS, CSRF and XXE</span><span class="ar">فصول على شكل عروض، من منهجية الـ CTF حتى IDOR وSQLi وXSS وCSRF وXXE</span></li><li><span class="en">30 practical tasks with <bdi dir="ltr">QMCTF{...}</bdi> flags</span><span class="ar">30 مهمة عملية بأعلام <bdi dir="ltr">QMCTF{...}</bdi></span></li></ul>
     </div>
     <div class="st"><span class="w ltr">Hebron University · College of IT</span>
       <h3><span class="en">Cybersecurity awareness speaker</span><span class="ar">متحدث في التوعية بالأمن السيبراني</span></h3>
-      <p class="en">Explained phishing at the college's cybersecurity awareness day, with a live interactive simulation using PHISH OR LEGIT?.</p>
-      <p class="ar">شرحت التصيد الإلكتروني في يوم التوعية بالأمن السيبراني في الكلية، مع محاكاة تفاعلية مباشرة عبر لعبة PHISH OR LEGIT?.</p>
+      <p class="en">Explained phishing at the college's cybersecurity awareness day, with a live interactive simulation using <bdi dir="ltr">PHISH OR LEGIT?</bdi>.</p>
+      <p class="ar">شرحت التصيد الإلكتروني في يوم التوعية بالأمن السيبراني في الكلية، مع محاكاة تفاعلية مباشرة عبر لعبة <bdi dir="ltr">PHISH OR LEGIT?</bdi>.</p>
     </div>
     <div class="st up"><span class="w ltr">Spring 2027</span>
       <h3><span class="en">Beginner ethical-hacking course</span><span class="ar">دورة الاختراق الأخلاقي للمبتدئين</span><span class="tag"><span class="en">Upcoming</span><span class="ar">قادمة</span></span></h3>
-      <p class="en">Six planned in-person lectures (0x01–0x06), from Kali Linux and networking to scanning, exploitation and getting root.</p>
-      <p class="ar">ست محاضرات حضورية مخطط لها (0x01–0x06)، من Kali Linux والشبكات حتى الفحص والاستغلال والوصول إلى root.</p>
+      <p class="en">Six planned in-person lectures <bdi dir="ltr" style="white-space:nowrap">(0x01–0x06)</bdi>, from Kali Linux and networking to scanning, exploitation and getting root.</p>
+      <p class="ar">ست محاضرات حضورية مخطط لها <bdi dir="ltr" style="white-space:nowrap">(0x01–0x06)</bdi>، من Kali Linux والشبكات حتى الفحص والاستغلال والوصول إلى root.</p>
     </div>
+  </div>
+  <div class="side">
+    <figure><div class="bar"><i></i><i></i><i></i>~/pre-ctf-training.jpg</div><a class="cv" href="gallery/pre-ctf-training.webp" data-name="Pre-CTF Security Foundation"><img src="gallery/pre-ctf-training-sm.webp" alt="Pre-CTF Security Foundation" loading="lazy" decoding="async" style="object-position:50% 58%"></a></figure>
+    <figure><div class="bar"><i></i><i></i><i></i>~/awareness-day.jpg</div><a class="cv" href="gallery/awareness-day.webp" data-name="Cybersecurity awareness day"><img src="gallery/awareness-day-sm.webp" alt="Cybersecurity awareness day" loading="lazy" decoding="async" style="object-position:50% 50%"></a></figure>
+  </div>
   </div>
 </div></section>
 
 <style>
 .cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:10px}
-.ce{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.ce{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .ce .d{width:11px;height:11px;border-radius:3px;background:var(--acc);transform:rotate(45deg)}
 .ce.p .d{background:none;border:2px solid var(--acc2)}
 .ce b{display:block;font-size:16px;line-height:1.35}
 .ce small{color:var(--dim);font-size:14px;display:block}
 .ce time{font:13px var(--mono);color:var(--dim);white-space:nowrap}
 .cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
-.cc{display:flex;flex-direction:column;background:var(--pan);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .2s,box-shadow .2s,transform .2s}
+.cc{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .2s,box-shadow .2s,transform .2s}
 .cc:hover{border-color:#2f7a50;box-shadow:0 24px 60px -30px rgba(61,252,139,.45);transform:translateY(-3px)}
 .cc .ce{flex:1;background:none;border:0;border-top:1px solid var(--line);border-radius:0}
 .cv{display:block;aspect-ratio:3/2;overflow:hidden;background:#050806;cursor:zoom-in}
@@ -326,22 +360,28 @@ html[dir=rtl] .t i{background:linear-gradient(270deg,#1f9c57,var(--acc))}
 #lb .bar span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #lb img{display:block;margin:auto;max-width:100%;width:auto;height:auto;max-height:calc(94vh - 60px);max-height:calc(94dvh - 60px)}
 </style>
-<section class="band" id="certs"><div class="wrap">
+<section class="band alt" id="certs"><div class="wrap">
+  <p class="cmd" aria-hidden="true">$ ls certs/</p>
   <h2><span class="en">Certifications &amp; participation</span><span class="ar">الشهادات والمشاركات</span></h2>
   <p class="sub"><span class="en">Filled diamonds are certificates; outlined ones are competition participation.</span><span class="ar">المعيّن الممتلئ شهادة، والمفرّغ مشاركة في مسابقة.</span></p>
   <div id="cl"></div>
 </div></section>
 <style>
 .gg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.gi{margin:0;background:var(--bg)}
+.gi{margin:0;background:var(--pan)}
 .gi figcaption{padding:14px 18px 16px;border-top:1px solid var(--line)}
 .gi b{display:block;font-size:16px;line-height:1.35}
 .gi small{color:var(--dim);font-size:14px}
 @media(min-width:901px){.gi:first-child{grid-area:span 2/span 2}.gi:first-child .cv{flex:1;aspect-ratio:auto;min-height:0;position:relative}.gi:first-child img{position:absolute;inset:0}}
 @media(max-width:900px){.gg{grid-template-columns:repeat(2,minmax(0,1fr))}.gi:first-child,.gi:last-child{grid-column:1/-1}}
-@media(max-width:600px){.gg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+  .cg,.gg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin-inline:calc(-1*max(5vw,16px));padding:4px max(5vw,16px);scroll-padding-inline:max(5vw,16px);scrollbar-width:none}
+  .cg::-webkit-scrollbar,.gg::-webkit-scrollbar{display:none}
+  .cg>*,.gg>*{flex:0 0 84%;scroll-snap-align:start}
+}
 </style>
-<section class="band alt" id="gallery"><div class="wrap">
+<section class="band" id="gallery"><div class="wrap">
+  <p class="cmd" aria-hidden="true">$ open gallery/</p>
   <h2><span class="en">Gallery</span><span class="ar">معرض الصور</span></h2>
   <p class="sub"><span class="en">Photos from competitions, training and events.</span><span class="ar">صور من المسابقات والتدريب والفعاليات.</span></p>
   <div class="gg">
@@ -369,6 +409,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font:13px var
 #up.on{opacity:1;pointer-events:auto}
 </style>
 <section class="band contact" id="contact"><div class="wrap">
+  <p class="cmd" aria-hidden="true">$ ./contact.sh</p>
   <h2><span class="en">Let's work together</span><span class="ar">لنعمل معاً</span></h2>
   <p class="sub"><span class="en">Open to CTF teams, workshops, security research, internships and collaborations.</span><span class="ar">متاح للانضمام لفرق CTF، وتقديم الورشات، والبحث الأمني، والتدريب العملي، والتعاون في المشاريع.</span></p>
   <div class="cta">
@@ -430,7 +471,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font:13px var
     certs.forEach(c=>{
       const row=el('div','ce'+(c.p?' p':''));
       const txt=el('div');
-      const b=el('b',null,c.n);b.dir='ltr';b.style.textAlign='start';
+      const b=el('b',null,c.n);b.dir='ltr';b.style.textAlign=ar?'right':'left';
       const org=typeof c.o==='string'?c.o:(ar?c.o.ar:c.o.en);
       const s=el('small',null,org+(c.id?' · ID '+c.id:''));
       txt.append(b,s);
@@ -499,7 +540,6 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font:13px var
 
 .rv{opacity:0;translate:0 28px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1),transform .2s ease-out;transition-delay:var(--d,0s),var(--d,0s),0s}
 .rv.in{opacity:1;translate:none}
-.gi.rv{transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1),transform .2s,border-color .2s,box-shadow .2s;transition-delay:var(--d,0s),var(--d,0s),0s,0s,0s}
 
 .gx{position:relative;display:inline-block}
 .gx::before,.gx::after{content:attr(data-t);content:attr(data-t) / "";position:absolute;inset:0;opacity:0;pointer-events:none}
@@ -585,7 +625,25 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font:13px var
       }
     },{rootMargin:'0px 0px -8% 0px'});
     // #rank and #cl are observed whole: their rows are rebuilt on every language switch.
-    $$('section h2,section .sub,.a,#rank,.note,.card,.sg,.st,#cl,.gi,.contact .cta').forEach(x=>{x.classList.add('rv');io.observe(x)});
+    $$('section h2,section .sub,.a,#rank,.note,.card,.sg,.st,.side figure,#cl,.gg,.contact .cta').forEach(x=>{x.classList.add('rv');io.observe(x)});
+  });
+
+  /* ---- progress line and current section in the menu ---- */
+  safe(()=>{
+    const line=document.createElement('div');line.id='prog';line.setAttribute('aria-hidden','true');
+    document.getElementById('nav').append(line);
+    const links=$$('#links a').map(a=>[a,document.querySelector(a.hash)]).filter(l=>l[1]);
+    let wait=0;
+    const draw=()=>{
+      wait=0;
+      const max=root.scrollHeight-innerHeight,end=max>0&&scrollY>=max-2;
+      line.style.transform=`scaleX(${max>0?clamp(scrollY/max,0,1):0})`;
+      let cur=null;
+      for(const [a,s] of links)if(end||s.getBoundingClientRect().top<innerHeight*.4)cur=a;
+      for(const [a] of links){a.classList.toggle('now',a===cur);a===cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')}
+    };
+    const ask=()=>{wait=wait||requestAnimationFrame(draw)};
+    addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);ask();
   });
 
   /* ---- name glitch ---- */
