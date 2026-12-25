@@ -651,11 +651,17 @@ html[dir=rtl] .tin input:placeholder-shown{direction:rtl;text-align:left}
 #bot.rgt .say{right:0}#bot:not(.rgt) .say{left:0}
 #bot.low .say{bottom:auto;top:2px}
 #bot.low.rgt .say{right:calc(100% + 9px)}#bot.low:not(.rgt) .say{left:calc(100% + 9px)}
+#bot.low.foot .say{top:auto;bottom:4px}
 #bot .say button{all:unset;flex:none;width:24px;height:24px;text-align:center;line-height:22px;color:var(--dim);cursor:pointer;border-radius:6px}
 #bot .say button:hover,#bot .say button:focus-visible{color:var(--acc);background:#13261b}
 @media(max-width:900px){#bot .say{max-width:80vw;font-size:13px;padding-block:5px;bottom:calc(100% + 17px)}}
-@media(max-width:600px){#bot{width:44px;height:51px}}
-@media print{#bot{display:none}}
+/* what stays after hiding it: one tap brings it back */
+#botback{position:fixed;bottom:14px;inset-inline-start:14px;z-index:7;width:44px;height:44px;padding:7px;border:1px solid var(--line);border-radius:12px;background:#0a1610;opacity:.75;cursor:pointer}
+#botback[hidden]{display:none}
+#botback:hover,#botback:focus-visible{opacity:1;border-color:var(--acc)}
+#botback svg{display:block;width:100%;height:100%}
+@media(max-width:600px){#bot{width:50px;height:58px}}
+@media print{#bot,#botback{display:none}}
 
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;translate:none}.term .off{opacity:1!important}.term .ch.now::after{display:none}}
 @media print{.rv{opacity:1!important;translate:none!important}.term .off{opacity:1!important}.fx-cv{display:none}}
@@ -1058,7 +1064,10 @@ html[dir=rtl] .tin input:placeholder-shown{direction:rtl;text-align:left}
       </g>
       <text class="zz" x="43" y="8" fill="#7fd8ff" font-size="11" font-family="monospace" font-weight="700">z</text>
     </svg></button><div class="say"><span></span><button type="button">✕</button></div>`;
-    document.body.append(bot);
+    const back=document.createElement('button');
+    back.type='button';back.id='botback';back.hidden=true;
+    back.innerHTML='<svg viewBox="0 0 52 40" aria-hidden="true"><path d="M26 8V3" stroke="#3dfc8b" stroke-width="2.500"/><rect x="6" y="8" width="40" height="28" rx="9" fill="#050806" stroke="#3dfc8b" stroke-width="2.500"/><path d="M17 22h6M29 22h6" stroke="#3dfc8b" stroke-width="3" stroke-linecap="round"/></svg>';
+    document.body.append(bot,back);
     const me=bot.firstChild,bub=bot.lastChild,words=bub.firstChild,shut=bub.lastChild,eyes=bot.querySelector('.ey');
 
     // Lines point at what is already on the page.
@@ -1073,6 +1082,7 @@ html[dir=rtl] .tin input:placeholder-shown{direction:rtl;text-align:left}
       gallery:['Photos from the events. Tap to open','صور من الفعاليات، اضغط لتفتحها'],
       contact:['Say hello, one tap opens an email','تواصل معه، ضغطة واحدة تفتح الإيميل']
     };
+    const brief={top:['Hi, I am m3bot','أهلاً، أنا m3bot'],contact:['One tap opens an email','ضغطة واحدة تفتح الإيميل']};
     const extra=[['Type help in the terminal at the top','اكتب help في التيرمنال بالأعلى'],['Wheee!','يا سلام!'],['Click the 3D network and watch','اضغط على الشبكة بالأعلى وراقبها'],['Beep boop','بيب بوب']];
 
     // Places with free space above them: [selector, position along the edge, phone?]
@@ -1085,7 +1095,7 @@ html[dir=rtl] .tin input:placeholder-shown{direction:rtl;text-align:left}
       const n=document.querySelector(sel);if(!n||!n.offsetParent&&n!==document.body)return null;
       let x=0,y=0;for(let p=n;p;p=p.offsetParent){x+=p.offsetLeft;y+=p.offsetTop}
       const w=n.offsetWidth,k=root.dir==='rtl'?1-f:f;
-      return{x:clamp(x+w*k-W()/2,6,root.clientWidth-W()-6),y:y+(inner?n.offsetHeight:0)-H()+1};
+      return{x:clamp(x+w*k-W()/2,12,root.clientWidth-W()-12),y:y+(inner?n.offsetHeight:0)-H()+1};
     };
     const W=()=>bot.offsetWidth,H=()=>bot.offsetHeight;
     const dock=()=>({x:root.dir==='rtl'?root.clientWidth-W()-14:14,y:innerHeight-H()-14});
@@ -1093,7 +1103,7 @@ html[dir=rtl] .tin input:placeholder-shown{direction:rtl;text-align:left}
     let spot=null,docked=false,px=0,py=0,flight=0,started=false,off=false;
     try{off=localStorage.getItem('bot')==='off'}catch(e){}
     const put=(x,y)=>{px=x;py=y;bot.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`};
-    const side=()=>{const vy=docked?py:py-scrollY;bot.classList.toggle('rgt',px+W()/2>innerWidth/2);bot.classList.toggle('low',phone()?!docked&&!!spot&&spot[0]==='.term':vy<150)};
+    const side=()=>{const vy=docked?py:py-scrollY;bot.classList.toggle('rgt',px+W()/2>innerWidth/2);bot.classList.toggle('low',phone()?!docked&&!!spot&&(spot[0]==='.term'||spot[0]==='footer'):vy<150);bot.classList.toggle('foot',!!spot&&spot[0]==='footer')};
     const pose=(c,ms)=>{bot.classList.remove(c);void bot.offsetWidth;bot.classList.add(c);setTimeout(()=>bot.classList.remove(c),ms)};
 
     let hush=0;
@@ -1106,9 +1116,9 @@ html[dir=rtl] .tin input:placeholder-shown{direction:rtl;text-align:left}
     const greet=()=>{
       let id='';for(const s of document.querySelectorAll('header[id],section[id]'))if(s.getBoundingClientRect().top<innerHeight*.55)id=s.id;
       if(root.scrollHeight-innerHeight-scrollY<4)id='contact';
-      // On a phone the line goes above the bot, never over a title: wait until there is room.
-      const small=phone(),room=!small||docked||id==='top'||py-scrollY>116;
-      if(lines[id]&&!met.has(id)&&room){met.add(id);say(small&&id==='top'?['Hi, I am m3bot','أهلاً، أنا m3bot']:lines[id]);if(id==='wins'||id==='top')pose('happy',1700)}
+      // On a phone it only speaks from a perch with room, never over titles, buttons or emails.
+      const small=phone(),room=!small||!docked&&(id==='top'||py-scrollY>116);
+      if(lines[id]&&!met.has(id)&&room){met.add(id);say(small&&brief[id]||lines[id]);if(id==='wins'||id==='top')pose('happy',1700)}
     };
 
     const target=()=>{
@@ -1116,7 +1126,7 @@ html[dir=rtl] .tin input:placeholder-shown{direction:rtl;text-align:left}
       for(const s of spots){
         const p=place(s);if(!p)continue;
         const foot=p.y+H()-scrollY;
-        if(foot<top||foot>bottom)continue;
+        if(foot<top||foot>bottom-(s[2]?66:0))continue;
         // Staying put is cheaper than moving, so it does not hop back and forth.
         const d=Math.abs(foot-innerHeight*.5)-(s===spot?innerHeight*.28:0);
         if(d<far){far=d;best={s,p}}
@@ -1135,7 +1145,7 @@ html[dir=rtl] .tin input:placeholder-shown{direction:rtl;text-align:left}
       if(!started||calm.matches||now){started=true;put(goal.x,goal.y);side();greet();return}
       const dist=Math.hypot(goal.x-fx,goal.y-fy),ms=clamp(380+dist*.7,480,1000),arc=clamp(dist*.22,34,110),t0=performance.now();
       bub.classList.remove('on');bot.classList.remove('sleep');bot.classList.add('jump');
-      const lean=clamp((goal.x-fx)*.05,-14,14);bot.querySelector('svg').style.transform=`rotate(${lean}deg)`;
+      const lean=clamp((goal.x-fx)*.05,-9,9);bot.querySelector('svg').style.transform=`rotate(${lean}deg)`;
       put(fx,fy);
       const f=n=>{
         const p=clamp((n-t0)/ms,0,1),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
@@ -1169,16 +1179,17 @@ html[dir=rtl] .tin input:placeholder-shown{direction:rtl;text-align:left}
     me.addEventListener('click',()=>{awake();if(!flight){pose('spin',720);pose('happy',1700)}say(extra[turn++%extra.length])});
     const show=v=>{
       off=!v;try{localStorage.setItem('bot',v?'on':'off')}catch(e){}
-      bot.hidden=off;bub.classList.remove('on');
+      bot.hidden=off;back.hidden=!off;bub.classList.remove('on');
       if(v){started=false;docked=false;move(true);say(extra[3])}
     };
     shut.addEventListener('click',()=>show(false));
+    back.addEventListener('click',()=>{show(true);me.focus({preventScroll:true})});
     document.addEventListener('bot',()=>show(off));
     document.addEventListener('click',e=>{if(!off&&e.target.closest('.cp')){pose('happy',1700);say(['Copied!','تم النسخ!'],2000)}});
     term.addEventListener('submit',()=>{if(!off&&!flight)pose('happy',1200)});
-    const name=()=>{me.setAttribute('aria-label',ar()?'m3bot، الدليل الصغير':'m3bot, the little guide');shut.setAttribute('aria-label',ar()?'إخفاء m3bot':'Hide m3bot');shut.title=shut.getAttribute('aria-label')};
+    const name=()=>{me.setAttribute('aria-label',ar()?'m3bot، الدليل الصغير':'m3bot, the little guide');shut.setAttribute('aria-label',ar()?'إخفاء m3bot':'Hide m3bot');shut.title=shut.getAttribute('aria-label');back.setAttribute('aria-label',ar()?'إظهار m3bot':'Show m3bot');back.title=back.getAttribute('aria-label')};
     name();awake();
-    if(!off){bot.hidden=false;setTimeout(()=>move(true),900);bot.style.transform='translate3d(-200px,0,0)'}
+    if(!off){bot.hidden=false;setTimeout(()=>move(true),900);bot.style.transform='translate3d(-200px,0,0)'}else back.hidden=false
   });
 
   /* ---- faint matrix rain, contact section only ---- */
@@ -1376,7 +1387,7 @@ html[dir=rtl] .tin input:placeholder-shown{direction:rtl;text-align:left}
       time+=dt;spin+=dt*.12*(1+rush);rush*=Math.exp(-dt*2);
       if(!grip){spin+=flick*dt;flick*=Math.exp(-dt*1.6)}
       if(kick){kick=kick>.01?kick*Math.exp(-dt*4):0;net.scale.setScalar(R0*(1+kick*.07));nodeMat.size=R0*.085*(1+kick*.9);lineMat.opacity=.34+kick*.4}
-     
+
       sx+=(mx-sx)*ease;sy+=(my-sy)*ease;cx+=(goal-cx)*ease;
       const a=dust.geometry.attributes.position;
       for(let i=0;i<M;i++){
