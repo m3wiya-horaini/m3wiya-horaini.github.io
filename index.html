@@ -209,6 +209,15 @@ html[dir=rtl] .t i{background:linear-gradient(270deg,#1f9c57,var(--acc))}
   </div>
   <div class="rank" id="rank"><p class="rh"><span class="en">International CTF results</span><span class="ar">نتائج مسابقات CTF الدولية</span></p></div>
   <p class="note"><span class="en">Bars show the share of the field placed behind me. The two MetaCTF results come from separate events.</span><span class="ar">الأشرطة تمثل نسبة المشاركين الذين حللت قبلهم. نتيجتا MetaCTF من فعاليتين منفصلتين.</span></p>
+  <div class="pj" id="meta">
+    <div><div class="bar"><i></i><i></i><i></i>metactf-2026-09-24.log</div><div class="try">
+      <h3 class="mh"><span class="en">MetaCTF, top 15 of 1500</span><span class="ar">MetaCTF، ضمن أفضل 15 من 1500</span></h3>
+      <p class="ms"><span><b>#15</b><span class="en">place</span><span class="ar">المركز</span></span><span><b id="mpts">1400</b><span class="en">points</span><span class="ar">نقطة</span></span><span><b>7</b><span class="en">challenges solved</span><span class="ar">تحديات محلولة</span></span></p>
+      <ol class="ml" dir="ltr"><li data-p="50"><time>17:02:29</time><span><b>Careless Talk</b><small>Binary Exploitation</small></span><i>+50</i></li><li data-p="100"><time>17:02:49</time><span><b>Carry On</b><small>Forensics</small></span><i>+100</i></li><li data-p="150"><time>17:05:45</time><span><b>Track Me</b><small>Web Exploitation</small></span><i>+150</i></li><li data-p="350"><time>17:11:11</time><span><b>CoilVM</b><small>Reverse Engineering</small></span><i>+350</i></li><li data-p="250"><time>17:16:15</time><span><b>Ways To Lie</b><small>Cryptography</small></span><i>+250</i></li><li data-p="300"><time>17:18:54</time><span><b>Git Sleuth</b><small>Other</small></span><i>+300</i></li><li data-p="200"><time>17:31:05</time><span><b>Registry101</b><small>Forensics</small></span><i>+200</i></li></ol>
+      <button class="nb" id="mplay" type="button"><span class="en">Replay the solves</span><span class="ar">أعد عرض الحل</span></button>
+    </div></div>
+    <figure><div class="bar"><i></i><i></i><i></i>~/metactf-solves.png</div><a class="cv" href="projects/metactf-sep-2026.webp" data-name="MetaCTF, 24 September 2026"><img src="projects/metactf-sep-2026-sm.webp" alt="MetaCTF table of the seven solved challenges with points, category and time solved" loading="lazy" decoding="async"></a><a class="cv" href="projects/metactf-points.webp" data-name="MetaCTF, points over time"><img src="projects/metactf-points-sm.webp" alt="MetaCTF chart of team its_M3wiya points over time by category, from 17:11 to 17:29" loading="lazy" decoding="async"></a><figcaption><span class="en">My solves and points over time on 24 September 2026, from the competition site. Tap an image to see it in full.</span><span class="ar">التحديات التي حللتها ونقاطي عبر الوقت في 24 أيلول 2026، من موقع المسابقة. اضغط أي صورة لتراها كاملة.</span></figcaption></figure>
+  </div>
 </div></section>
 
 <style>
@@ -262,7 +271,19 @@ html[lang=ar] .why h4{font-family:'IBM Plex Sans Arabic',sans-serif}
 .pg3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .wu{background:var(--bg)}
 #soc{margin-top:44px}
-#soc+.pj .cv{min-height:0;aspect-ratio:1156/518;flex:none}
+#soc+.pj .cv,#meta .cv{min-height:0;aspect-ratio:1156/518;flex:none}
+#meta .cv{aspect-ratio:1137/526}#meta .cv+.cv{aspect-ratio:1152/610;border-top:1px solid var(--line)}
+#meta{margin-top:30px}
+.mh{margin:0;font-size:20px}
+.ms{display:flex;flex-wrap:wrap;gap:8px 26px;color:var(--dim);font-size:15px}
+.ms b{display:block;font:800 28px/1.2 var(--mono);color:var(--acc);font-variant-numeric:tabular-nums}
+.ml{list-style:none;margin:0;padding:0;font-size:15px}
+.ml li{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);transition:opacity .25s}
+.ml li.wait{opacity:.15}
+.ml time,.ml i{font:600 13.5px var(--mono);color:var(--dim)}.ml i{color:var(--acc)}
+.ml small{color:var(--dim);font-size:13.5px;margin-inline-start:10px}
+#mplay{justify-self:start}
+@media(max-width:600px){.ml small{display:block;margin:0}}
 .tabs{display:flex;flex-wrap:wrap;gap:8px}.tabs .nb{min-height:44px}
 .tabs [aria-pressed=true]{background:var(--acc);color:#04130a;border-color:var(--acc)}
 .det{display:grid;gap:12px}.det[hidden]{display:none}
@@ -913,6 +934,17 @@ html[dir=rtl] .tin input:placeholder-shown{direction:rtl;text-align:left}
     $$('section h2,section .sub,.a,#rank,#wins .note,.card,.pj>*,.sg,.st,.side figure,#cl,.gg,.contact .cta').forEach(x=>{x.classList.add('rv');io.observe(x)});
   });
 
+  /* ---- MetaCTF: replay the solves in order ---- */
+  safe(()=>{
+    const L=$$('.ml li'),pts=document.getElementById('mpts');let t=0;
+    document.getElementById('mplay').addEventListener('click',()=>{
+      clearTimeout(t);if(calm.matches)return;
+      let n=0,s=0;pts.textContent=0;L.forEach(x=>x.classList.add('wait'));
+      const step=()=>{const x=L[n++];x.classList.remove('wait');s+=+x.dataset.p;pts.textContent=s;if(n<L.length)t=setTimeout(step,450)};
+      t=setTimeout(step,350);
+    });
+  });
+
   /* ---- Eng4You: attack and its detection ---- */
   safe(()=>{const t=$$('.tabs .nb');t.forEach(b=>b.addEventListener('click',()=>t.forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on})))});
 
@@ -1279,7 +1311,7 @@ html[dir=rtl] .tin input:placeholder-shown{direction:rtl;text-align:left}
     const extra=[['Type help in the terminal at the top','اكتب help في التيرمنال بالأعلى'],['Wheee!','يا سلام!'],['Click the 3D network and watch','اضغط على الشبكة بالأعلى وراقبها'],['Beep boop','بيب بوب']];
 
     // Places with free space above them: [selector, position along the edge, phone?]
-    const spots=[['.term',.86,0,1],['.ab .ph',.8,0,1],['.aw',.93,0],['#rank .r',.95,0,1],['#projects .feat',.93,0],['#try .bar',.9,1],['#hunt .bar',.9,1],['.pj figure .bar',.9,1],['.pg3',.93,0],['.sk',.93,0],['#exp .tl',.93,0],['.side figure',.85,0],['.cg',.93,0],['.gg',.93,0],['footer',.9,0,1],
+    const spots=[['.term',.86,0,1],['.ab .ph',.8,0,1],['.aw',.93,0],['#rank .r',.95,0,1],['#meta .bar',.9,1],['#projects .feat',.93,0],['#try .bar',.9,1],['#hunt .bar',.9,1],['.pj figure .bar',.9,1],['.pg3',.93,0],['.sk',.93,0],['#exp .tl',.93,0],['.side figure',.85,0],['.cg',.93,0],['.gg',.93,0],['footer',.9,0,1],
       ...['wins','projects','writeups','skills','exp','teach','certs','gallery'].map(s=>['#'+s+' h2',.93,1])];
     const phone=()=>innerWidth<=900;
     // offsetTop ignores the reveal and tilt transforms, so the bot lands where the card will end up.
