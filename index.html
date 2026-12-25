@@ -218,6 +218,16 @@ html[dir=rtl] .t i{background:linear-gradient(270deg,#1f9c57,var(--acc))}
     </div></div>
     <figure><div class="bar"><i></i><i></i><i></i>~/metactf-solves.png</div><a class="cv" href="projects/metactf-sep-2026.webp" data-name="MetaCTF, 24 September 2026"><img src="projects/metactf-sep-2026-sm.webp" alt="MetaCTF table of the seven solved challenges with points, category and time solved" loading="lazy" decoding="async"></a><a class="cv" href="projects/metactf-points.webp" data-name="MetaCTF, points over time"><img src="projects/metactf-points-sm.webp" alt="MetaCTF chart of team its_M3wiya points over time by category, from 17:11 to 17:29" loading="lazy" decoding="async"></a><figcaption><span class="en">My solves and points over time on 24 September 2026, from the competition site. Tap an image to see it in full.</span><span class="ar">التحديات التي حللتها ونقاطي عبر الوقت في 24 أيلول 2026، من موقع المسابقة. اضغط أي صورة لتراها كاملة.</span></figcaption></figure>
   </div>
+  <div class="pj" id="bz">
+    <div><div class="bar"><i></i><i></i><i></i>birzeitctf-2026-08-30.log</div><div class="try">
+      <h3 class="mh"><span class="en">BirzeitCTF 2026, with team HU_Cyber</span><span class="ar">BirzeitCTF 2026، مع فريق HU_Cyber</span></h3>
+      <p class="ms"><span><b>#3</b><span class="en">nationally</span><span class="ar">وطنياً</span></span><span><b>3854</b><span class="en">team points, all 12 challenges</span><span class="ar">نقاط الفريق، 12 تحدياً</span></span><span><b>997</b><span class="en">points from my two solves</span><span class="ar">نقطة من التحديين اللذين حللتهما</span></span></p>
+      <ul class="bl" id="bzl" dir="ltr"><li><b>Web Exploitation</b><span class="chips"><span class=me>Library Search <i>498</i></span><span class=me>Super Calculator <i>499</i></span><span>Sign Here to Enter <i>500</i></span></span></li><li><b>Cryptography</b><span class="chips"><span>Hill To Hell <i>300</i></span><span>RSA Oracle <i>356</i></span><span>Vigenère's Vault <i>150</i></span><span>Cypher of Sumud <i>452</i></span></span></li><li><b>Forensics</b><span class="chips"><span>Deleted &amp; Recovered <i>250</i></span><span>Photo Secrets <i>100</i></span></span></li><li><b>Network Security</b><span class="chips"><span>DNS Tunneling <i>150</i></span><span>Packet Detective <i>100</i></span></span></li><li><b>AI/ML Security</b><span class="chips"><span>Luna's Secrets <i>499</i></span></span></li></ul>
+      <button class="nb" id="bzm" type="button" aria-pressed="false" aria-controls="bzl"><span class="en">Show my solves</span><span class="ar">أظهر التحديات التي حللتها</span></button>
+      <p class="hint"><span class="en">I solved Library Search at 18:31 and Super Calculator at 18:34, which brought the team to its final 3,854 points.</span><span class="ar">حللت <bdi>Library Search</bdi> الساعة 18:31 و<bdi>Super Calculator</bdi> الساعة 18:34، وبه وصل الفريق إلى مجموعه النهائي 3,854 نقطة.</span></p>
+    </div></div>
+    <figure><div class="bar"><i></i><i></i><i></i>~/birzeitctf-profile.png</div><a class="cv" href="projects/birzeitctf-2026.webp" data-name="BirzeitCTF 2026"><img src="projects/birzeitctf-2026-sm.webp" alt="BirzeitCTF profile of its_M3wiya: team HU_Cyber, 3rd place, 3854 points, solves in Super Calculator and Library Search" loading="lazy" decoding="async"></a><figcaption><span class="en">My profile on the competition site, 30 August 2026. Tap to see it in full.</span><span class="ar">صفحتي على موقع المسابقة، 30 آب 2026. اضغط لتراها كاملة.</span></figcaption></figure>
+  </div>
 </div></section>
 
 <style>
@@ -282,7 +292,16 @@ html[lang=ar] .why h4{font-family:'IBM Plex Sans Arabic',sans-serif}
 .ml li.wait{opacity:.15}
 .ml time,.ml i{font:600 13.5px var(--mono);color:var(--dim)}.ml i{color:var(--acc)}
 .ml small{color:var(--dim);font-size:13.5px;margin-inline-start:10px}
-#mplay{justify-self:start}
+#mplay,#bzm{justify-self:start}
+#bz figure{align-self:start}#bz .cv{min-height:0;aspect-ratio:1055/578;flex:none}
+.bl{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:15px}
+.bl li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:6px 12px;align-items:baseline}
+.bl .chips span{transition:opacity .25s,border-color .25s}
+.bl i{font-style:normal;color:var(--acc)}
+.bl.mine .chips span:not(.me){opacity:.3}
+.bl.mine .me{border-color:var(--acc);background:#0f2a1c}
+#bzm[aria-pressed=true]{background:var(--acc);color:#04130a;border-color:var(--acc)}
+@media(max-width:600px){.bl li{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.ml small{display:block;margin:0}}
 .tabs{display:flex;flex-wrap:wrap;gap:8px}.tabs .nb{min-height:44px}
 .tabs [aria-pressed=true]{background:var(--acc);color:#04130a;border-color:var(--acc)}
@@ -945,6 +964,9 @@ html[dir=rtl] .tin input:placeholder-shown{direction:rtl;text-align:left}
     });
   });
 
+  /* ---- BirzeitCTF: my solves among the team's ---- */
+  safe(()=>{const b=document.getElementById('bzm');b.addEventListener('click',()=>b.setAttribute('aria-pressed',document.getElementById('bzl').classList.toggle('mine')))});
+
   /* ---- Eng4You: attack and its detection ---- */
   safe(()=>{const t=$$('.tabs .nb');t.forEach(b=>b.addEventListener('click',()=>t.forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on})))});
 
@@ -1311,7 +1333,7 @@ html[dir=rtl] .tin input:placeholder-shown{direction:rtl;text-align:left}
     const extra=[['Type help in the terminal at the top','اكتب help في التيرمنال بالأعلى'],['Wheee!','يا سلام!'],['Click the 3D network and watch','اضغط على الشبكة بالأعلى وراقبها'],['Beep boop','بيب بوب']];
 
     // Places with free space above them: [selector, position along the edge, phone?]
-    const spots=[['.term',.86,0,1],['.ab .ph',.8,0,1],['.aw',.93,0],['#rank .r',.95,0,1],['#meta .bar',.9,1],['#projects .feat',.93,0],['#try .bar',.9,1],['#hunt .bar',.9,1],['.pj figure .bar',.9,1],['.pg3',.93,0],['.sk',.93,0],['#exp .tl',.93,0],['.side figure',.85,0],['.cg',.93,0],['.gg',.93,0],['footer',.9,0,1],
+    const spots=[['.term',.86,0,1],['.ab .ph',.8,0,1],['.aw',.93,0],['#rank .r',.95,0,1],['#meta .bar',.9,1],['#bz .bar',.9,1],['#projects .feat',.93,0],['#try .bar',.9,1],['#hunt .bar',.9,1],['.pj figure .bar',.9,1],['.pg3',.93,0],['.sk',.93,0],['#exp .tl',.93,0],['.side figure',.85,0],['.cg',.93,0],['.gg',.93,0],['footer',.9,0,1],
       ...['wins','projects','writeups','skills','exp','teach','certs','gallery'].map(s=>['#'+s+' h2',.93,1])];
     const phone=()=>innerWidth<=900;
     // offsetTop ignores the reveal and tilt transforms, so the bot lands where the card will end up.
