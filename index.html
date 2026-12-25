@@ -56,7 +56,7 @@ html[dir=rtl] #prog{transform-origin:right;background:linear-gradient(270deg,#1f
 .nb{font:600 15px var(--mono);background:var(--pan);color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
 .nb:hover{border-color:var(--acc)}
 #menu{display:none}
-@media(max-width:900px){
+@media(max-width:1190px){
   #menu{display:inline-flex;align-items:center;justify-content:center}
   .links{display:none;position:absolute;top:60px;inset-inline:0;flex-direction:column;gap:0;background:#08100c;border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 14px}
   .links a{padding:12px 0;font-size:17px;border-bottom:1px solid var(--line)}
@@ -68,6 +68,8 @@ html[dir=rtl] #prog{transform-origin:right;background:linear-gradient(270deg,#1f
   <div class="links" id="links">
     <a href="#about"><span class="en">About</span><span class="ar">نبذة</span></a>
     <a href="#wins"><span class="en">Achievements</span><span class="ar">الإنجازات</span></a>
+    <a href="#projects"><span class="en">Projects</span><span class="ar">المشاريع</span></a>
+    <a href="#writeups"><span class="en">Writeups</span><span class="ar">الحلول</span></a>
     <a href="#skills"><span class="en">Skills</span><span class="ar">المهارات</span></a>
     <a href="#exp"><span class="en">Experience</span><span class="ar">الخبرات</span></a>
     <a href="#teach"><span class="en">Teaching</span><span class="ar">التدريب</span></a>
@@ -115,6 +117,8 @@ html[lang=ar] h1{font-family:'IBM Plex Sans Arabic',sans-serif;line-height:1.2}
     <div class="cta">
       <a class="btn p" href="https://github.com/m3wiya-horaini" target="_blank" rel="noopener">GitHub ↗</a>
       <a class="btn" href="https://www.linkedin.com/in/moawiya-horini-b10748357/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn en" href="cv/Moawiya-Horini-CV-en.pdf" download>Download CV ↓</a>
+      <a class="btn ar" href="cv/Moawiya-Horini-CV-ar.pdf" download>السيرة الذاتية ↓</a>
       <a class="btn" href="#contact"><span class="en">Contact me</span><span class="ar">تواصل معي</span></a>
     </div>
     <p class="vis" id="vis" hidden><i></i><b id="visn"></b> <span class="en">visitors so far</span><span class="ar">زائر حتى الآن</span></p>
@@ -229,7 +233,175 @@ html[dir=rtl] .t i{background:linear-gradient(270deg,#1f9c57,var(--acc))}
 .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:600 13px var(--mono);direction:ltr}
 .flow span{padding:8px 10px;border:1px solid #2b5c40;border-radius:8px;background:#06120b}
 .flow i{color:var(--acc);font-style:normal}
+.pj{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.pj>*{margin:0;background:#050806;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.pj .bar{direction:ltr}
+.pj .cv{flex:1;display:block;min-height:300px;position:relative}
+.pj .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.pj figcaption{padding:12px 16px;font-size:14.5px;color:var(--dim);border-top:1px solid var(--line)}
+.try{padding:20px;display:grid;gap:14px;align-content:start;flex:1}
+.try p{margin:0}.try .hint{color:var(--dim);font-size:15px}
+.msg{background:#13201a;border-radius:4px 16px 16px 16px;padding:14px 16px;max-width:30em}
+html[dir=rtl] .msg{border-radius:16px 4px 16px 16px}
+.msg small{display:block;color:var(--dim);margin-bottom:4px}
+.lnk{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;font:600 15px var(--mono);color:var(--acc2);text-decoration:underline;cursor:pointer;direction:ltr}
+.lnk:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+.why{display:grid;gap:12px;border:1px solid #7a2b2b;border-radius:12px;background:#1a0c0c;padding:16px}
+.why[hidden],.scan[hidden]{display:none}
+.why h4{margin:0;font:700 18px/1.4 var(--sans);color:#ff8a80}
+html[lang=ar] .why h4{font-family:'IBM Plex Sans Arabic',sans-serif}
+.why ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:15px}
+.why li b{display:block;color:#ffb4ab}
+.why bdi{font-family:var(--mono)}
+.why .nb{justify-self:start}
+.scan{font:600 15px var(--mono);color:var(--acc)}
+.scan i{display:block;height:4px;margin-top:10px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--acc),transparent);background-size:40% 100%;background-repeat:no-repeat;animation:scan 1s linear infinite}
+@keyframes scan{from{background-position:-60% 0}to{background-position:160% 0}}
+@media(max-width:900px){.pj{grid-template-columns:minmax(0,1fr)}.pj .cv{min-height:340px}}
+@media(max-width:600px){.card.feat{padding:18px}.flow{font-size:12px}}
+.pg3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.wu{background:var(--bg)}
+#soc{margin-top:44px}
+#soc+.pj .cv{min-height:0;aspect-ratio:1156/518;flex:none}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}.tabs .nb{min-height:44px}
+.tabs [aria-pressed=true]{background:var(--acc);color:#04130a;border-color:var(--acc)}
+.det{display:grid;gap:12px}.det[hidden]{display:none}
+.det pre{margin:0;padding:14px;border:1px solid var(--line);border-radius:10px;background:#0b110e;font:14px/1.7 var(--mono);color:var(--acc2);white-space:pre-wrap;overflow-wrap:anywhere;text-align:left}
+.rk{font-weight:700;color:#ffb84d}.rk.critical{color:#ff8a80}.hit b{font:800 26px var(--mono);color:var(--acc)}
+.wu h3{align-self:flex-start}
+.wu .rc{color:var(--ink);font-size:15px;border-inline-start:2px solid var(--acc2);padding-inline-start:12px}
+.wu .rc b{display:block;color:var(--acc2);font-size:14px}
+.wu bdi{font:14px var(--mono);direction:ltr}
+.wu .gh,.mdw .gh{margin-top:auto}
+.pg4{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.mdw{background:var(--bg)}.mdw h3{align-self:flex-start}
+.mdw bdi{font:14px var(--mono);direction:ltr}
+.grp{margin:30px 0 14px;font-size:19px;color:var(--acc2)}
 </style>
+<section class="band" id="projects"><div class="wrap">
+  <p class="cmd" aria-hidden="true">$ ls projects/</p>
+  <h2><span class="en">Featured projects</span><span class="ar">أبرز المشاريع</span></h2>
+  <p class="sub"><span class="en">What each one solves, what I did on it, and what it's built with.</span><span class="ar">ما الذي يحله كل مشروع، وما دوري فيه، وبماذا بُني.</span></p>
+  <article class="card feat">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <span class="badge"><span class="en">1st place nationally · PCSAI 2026</span><span class="ar">المركز الأول وطنياً · PCSAI 2026</span></span>
+      <h3>AR-PhishXAI</h3>
+      <p class="en">A browser extension that protects Arabic-speaking users from phishing. It is designed to analyze a link the moment the user hovers over it and check the domain's information, flagging suspicious sites before they are visited. Explainable AI shows why a link was flagged, in plain Arabic.</p>
+      <p class="ar">إضافة للمتصفح تحمي المستخدمين العرب من التصيد الاحتيالي. صُمّمت لتحليل الرابط بمجرد التأشير عليه وفحص معلومات النطاق، للمساعدة في اكتشاف المواقع المشبوهة قبل الدخول إليها، مع تفسير سبب التصنيف بلغة عربية بسيطة.</p>
+      <div class="flow" role="img" aria-label="hover link, Chrome extension, FastAPI, XGBoost, SHAP explanation"><span>hover link</span><i>→</i><span>Chrome extension</span><i>→</i><span>FastAPI</span><i>→</i><span>XGBoost</span><i>→</i><span>SHAP explanation</span></div>
+    </div>
+    <dl class="kv">
+      <div><dt><span class="en">Role</span><span class="ar">دوري</span></dt><dd><span class="en">Team lead &amp; developer</span><span class="ar">قائد الفريق ومطوّر</span></dd></div>
+      <div><dt><span class="en">Team</span><span class="ar">الفريق</span></dt><dd><span class="en">Moawiya Horini, Abdulhameed Alzaro, Ahmad Oqaili</span><span class="ar">معاوية هريني، عبد الحميد الزرو، أحمد العقيلي</span></dd></div>
+      <div><dt><span class="en">Stack</span><span class="ar">التقنيات</span></dt><dd class="chips"><span>Python</span><span>FastAPI / Uvicorn</span><span>XGBoost</span><span>SHAP</span><span>Chrome Extension</span></dd></div>
+      <div><dt><span class="en">Status</span><span class="ar">المرحلة</span></dt><dd><span class="en">Research and extension prototype</span><span class="ar">بحث ونموذج أولي للإضافة</span></dd></div>
+    </dl>
+  </article>
+  <div class="pj">
+    <div id="try"><div class="bar"><i></i><i></i><i></i>try-it.sh</div><div class="try">
+      <p class="hint"><span class="en">Would you tap this link? Try it, nothing opens.</span><span class="ar">هل كنت ستضغط هذا الرابط؟ جرّب، لن يُفتح أي موقع.</span></p>
+      <div class="msg"><small><span class="en">Example of a scam message</span><span class="ar">مثال على رسالة احتيالية</span></small><p><span class="en">Congratulations! You won a prize. Claim it now:</span><span class="ar">مبروك! ربحت جائزة. استلمها فوراً:</span></p><button class="lnk" id="bait" type="button" aria-controls="why">jawwal-prize.xyz/win</button></div>
+      <p class="scan" id="scan" role="status" hidden><span class="en">Deep scan running…</span><span class="ar">جارٍ الفحص العميق…</span><i></i></p>
+      <div class="why" id="why" tabindex="-1" hidden><h4><span class="en">🛑 This page was blocked to protect you</span><span class="ar">🛑 تم حظر هذه الصفحة لحمايتك</span></h4><ul>
+        <li><b><span class="en">Misleading link</span><span class="ar">رابط مضلّل</span></b><span class="en">It claims to be a known company, but the real address is <bdi>jawwal-prize.xyz</bdi>, not the official domain.</span><span class="ar">تدّعي الصفحة أنها شركة معروفة، لكن الرابط الحقيقي هو <bdi>jawwal-prize.xyz</bdi> وليس النطاق الرسمي.</span></li>
+        <li><b><span class="en">Scam language</span><span class="ar">لغة احتيالية</span></b><span class="en">Words that create worry and push you to act urgently.</span><span class="ar">كلمات تُثير القلق وتضغط عليك للتصرف بشكل عاجل.</span></li>
+        <li><b><span class="en">Newly registered domain</span><span class="ar">نطاق حديث التسجيل</span></b><span class="en">Registered less than 24 hours ago, which is common for scam sites.</span><span class="ar">سُجّل الموقع منذ أقل من 24 ساعة، وهو سلوك شائع للمواقع الاحتيالية.</span></li>
+      </ul><button class="nb" id="safe" type="button"><span class="en">Back to safety</span><span class="ar">العودة إلى الأمان</span></button></div>
+      <p class="note"><span class="en">A simulation with a preset example, taken from the project prototype.</span><span class="ar">محاكاة بمثال محدد مسبقاً، مأخوذة من النموذج الأولي للمشروع.</span></p>
+    </div></div>
+    <figure><div class="bar"><i></i><i></i><i></i>~/ar-phishxai.png</div><a class="cv" href="projects/ar-phishxai.webp" data-name="AR-PhishXAI"><img src="projects/ar-phishxai-sm.webp" alt="AR-PhishXAI: Arabic warning screen that explains why a page was blocked" loading="lazy" decoding="async"></a><figcaption><span class="en">The warning screen in the prototype. Tap to see it in full.</span><span class="ar">شاشة التحذير في النموذج الأولي. اضغط لتراها كاملة.</span></figcaption></figure>
+  </div>
+  <article class="card feat" id="soc">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <span class="badge"><span class="en">1st place · Eng4You Bootcamp</span><span class="ar">المركز الأول · معسكر Eng4You</span></span>
+      <h3><bdi>SOC Lab: Blind Security Audit</bdi></h3>
+      <p class="en">An audit of a lab network from both sides. I mapped the network, exploited four vulnerabilities in a training web app (DVWA), then wrote the Splunk searches, dashboard and alert that detect those same attacks. A bonus finding, an exposed .git directory, allowed the app's source code to be rebuilt.</p>
+      <p class="ar">تدقيق أمني لشبكة مختبر من الجهتين: رسمت خريطة الشبكة، واستغللت أربع ثغرات في تطبيق ويب تدريبي (DVWA)، ثم كتبت في Splunk عمليات البحث ولوحة المراقبة والتنبيه التي تكشف الهجمات نفسها. وكشف التدقيق الإضافي مجلد <bdi>.git</bdi> مكشوفاً سمح بإعادة بناء الشيفرة المصدرية للتطبيق.</p>
+      <div class="flow" role="img" aria-label="Nmap, exploit DVWA, Apache logs, Splunk search, dashboard and alert"><span>Nmap</span><i>→</i><span>exploit DVWA</span><i>→</i><span>Apache logs</span><i>→</i><span>Splunk search</span><i>→</i><span>dashboard + alert</span></div>
+    </div>
+    <dl class="kv">
+      <div><dt><span class="en">Date</span><span class="ar">التاريخ</span></dt><dd><span class="en">June 2026</span><span class="ar">حزيران 2026</span></dd></div>
+      <div><dt><span class="en">Stack</span><span class="ar">التقنيات</span></dt><dd class="chips"><span>Splunk</span><span>pfSense</span><span>Nmap</span><span>Apache</span><span>DVWA</span></dd></div>
+      <div><dt><span class="en">Alert</span><span class="ar">التنبيه</span></dt><dd><span class="en">One scheduled alert for all four attack types, every 5 minutes</span><span class="ar">تنبيه مجدول واحد لأنواع الهجمات الأربعة، كل 5 دقائق</span></dd></div>
+      <div><dt><span class="en">Scope</span><span class="ar">النطاق</span></dt><dd><span class="en">Virtual training lab only, DVWA security level: Low</span><span class="ar">مختبر تدريبي افتراضي فقط، ومستوى حماية DVWA: <bdi>Low</bdi></span></dd></div>
+    </dl>
+  </article>
+  <div class="pj">
+    <div id="hunt"><div class="bar"><i></i><i></i><i></i>splunk-search.spl</div><div class="try">
+      <p class="hint"><span class="en">Pick an attack to see how it was detected.</span><span class="ar">اختر هجوماً لترى كيف كُشف.</span></p>
+      <div class="tabs"><button class="nb" type="button" aria-pressed="true" aria-controls="det0">SQL Injection</button><button class="nb" type="button" aria-pressed="false" aria-controls="det1">Command Injection</button><button class="nb" type="button" aria-pressed="false" aria-controls="det2">Reflected XSS</button><button class="nb" type="button" aria-pressed="false" aria-controls="det3">File Upload</button></div>
+      <div aria-live="polite"><div class="det" id="det0"><p><b><span class="en">Risk</span><span class="ar">الخطورة</span>:</b> <span class="rk high"><span class="en">High</span><span class="ar">عالية</span></span></p><pre dir="ltr" tabindex="0">index=web sourcetype="apache:access:kv"
+| search uri_path="*sqli*" AND uri_query="*OR*"</pre><p class="hit"><b>18</b> <span class="en">events found in Splunk</span><span class="ar">نتيجة بحث في Splunk</span></p><p><b><span class="en">Fix</span><span class="ar">المعالجة</span>:</b> <span class="en">Use parameterized queries, input validation and proper output handling.</span><span class="ar">استخدام الاستعلامات المُعَدّة (Prepared Statements) والتحقق من المدخلات ومعالجة المخرجات.</span></p></div><div class="det" id="det1" hidden><p><b><span class="en">Risk</span><span class="ar">الخطورة</span>:</b> <span class="rk critical"><span class="en">Critical</span><span class="ar">حرجة</span></span></p><pre dir="ltr" tabindex="0">index=web sourcetype="apache:access:kv"
+| search uri_path="*exec*" AND http_method="POST" AND client="10.0.0.1"</pre><p class="hit"><b>291</b> <span class="en">events found in Splunk</span><span class="ar">نتيجة بحث في Splunk</span></p><p><b><span class="en">Fix</span><span class="ar">المعالجة</span>:</b> <span class="en">Avoid executing user input directly, validate it strictly and use allow-listing.</span><span class="ar">تجنّب تنفيذ مدخلات المستخدم مباشرة، والتحقق الصارم منها، واستخدام قوائم السماح.</span></p></div><div class="det" id="det2" hidden><p><b><span class="en">Risk</span><span class="ar">الخطورة</span>:</b> <span class="rk high"><span class="en">High</span><span class="ar">عالية</span></span></p><pre dir="ltr" tabindex="0">index=web sourcetype="apache:access:kv"
+| search uri_path="*xss_r*" AND uri_query="*script*"</pre><p class="hit"><b>13</b> <span class="en">events found in Splunk</span><span class="ar">نتيجة بحث في Splunk</span></p><p><b><span class="en">Fix</span><span class="ar">المعالجة</span>:</b> <span class="en">Context-aware output encoding, input validation and a Content Security Policy.</span><span class="ar">ترميز المخرجات حسب السياق، والتحقق من المدخلات، وتطبيق Content Security Policy.</span></p></div><div class="det" id="det3" hidden><p><b><span class="en">Risk</span><span class="ar">الخطورة</span>:</b> <span class="rk critical"><span class="en">Critical</span><span class="ar">حرجة</span></span></p><pre dir="ltr" tabindex="0">index=web sourcetype="apache:access:kv"
+| search uri_path="*upload*" OR uri_path="*shell*"</pre><p class="hit"><b>26</b> <span class="en">events found in Splunk</span><span class="ar">نتيجة بحث في Splunk</span></p><p><b><span class="en">Fix</span><span class="ar">المعالجة</span>:</b> <span class="en">Restrict files to trusted locations, validate paths and enforce least privilege.</span><span class="ar">حصر الملفات في مواقع موثوقة، والتحقق من المسارات، وتطبيق أقل الصلاحيات.</span></p></div></div>
+    </div></div>
+    <figure><div class="bar"><i></i><i></i><i></i>~/splunk-dashboard.png</div><a class="cv" href="projects/eng4you-dashboard.webp" data-name="Splunk dashboard, Eng4You SOC lab"><img src="projects/eng4you-dashboard-sm.webp" alt="Splunk dashboard with attack types distribution and top source IP addresses" loading="lazy" decoding="async"></a><figcaption><span class="en">The Splunk dashboard I built for the lab. Tap to see it in full.</span><span class="ar">لوحة Splunk التي بنيتها للمختبر. اضغط لتراها كاملة.</span></figcaption></figure>
+  </div>
+</div></section>
+<section class="band alt" id="writeups"><div class="wrap">
+  <p class="cmd" aria-hidden="true">$ ls writeups/</p>
+  <h2><span class="en">CTF writeups</span><span class="ar">حلول تحديات CTF</span></h2>
+  <p class="sub"><span class="en">How I solved challenges from BirzeitCTF and picoCTF: what I noticed and how I got to the flag.</span><span class="ar">كيف حللت تحديات من BirzeitCTF وpicoCTF: ماذا لاحظت، وكيف وصلت إلى الـ flag.</span></p>
+  <h3 class="grp"><span class="en">BirzeitCTF 2026</span><span class="ar"><bdi>BirzeitCTF 2026</bdi></span></h3>
+  <div class="pg pg3">
+    <article class="card wu">
+      <span class="badge">SQL Injection</span>
+      <h3 class="ltr">Library Search</h3>
+      <p><span class="en">A single quote in the search box returned a SQLite error. I counted the columns with UNION SELECT, listed the tables and columns, then read the hidden table straight from the search results.</span><span class="ar">علامة اقتباس واحدة في خانة البحث أظهرت خطأ SQLite. حدّدت عدد الأعمدة بـ <bdi>UNION SELECT</bdi>، ثم استخرجت أسماء الجداول والأعمدة، وقرأت الجدول المخفي من نتائج البحث مباشرة.</span></p>
+      <p class="rc"><b><span class="en">Root cause</span><span class="ar">السبب الجذري</span></b><span class="en">User input joined into the SQL query instead of parameterized queries.</span><span class="ar">دمج مدخلات المستخدم في استعلام SQL بدلاً من <bdi>Parameterized Queries</bdi>.</span></p>
+      <div class="chips"><span>SQLite</span><span>UNION SELECT</span><span>sqlite_master</span></div>
+      <a class="gh" href="writeups/library-search-sqli.pdf" target="_blank" rel="noopener"><span class="en">Read the writeup (Arabic PDF) ↗</span><span class="ar">اقرأ الحل كاملاً (PDF) ↗</span></a>
+    </article>
+    <article class="card wu">
+      <span class="badge">SSTI</span>
+      <h3 class="ltr">Super Calculator</h3>
+      <p><span class="en">The input {{7*7}} returned a Jinja2 error, which showed that the calculator places user input inside a template. From there, Python built-in objects led to running a system command.</span><span class="ar">إدخال <bdi>{{7*7}}</bdi> أظهر خطأ من Jinja2، فعرفت أن الحاسبة تضع مدخل المستخدم داخل قالب. ومن هناك وصلت عبر كائنات بايثون الأساسية إلى تنفيذ أمر على النظام.</span></p>
+      <p class="rc"><b><span class="en">Root cause</span><span class="ar">السبب الجذري</span></b><span class="en">User input passed to the template engine instead of a safe math evaluator.</span><span class="ar">تمرير مدخلات المستخدم إلى محرك القوالب بدلاً من مُقيّم رياضي آمن.</span></p>
+      <div class="chips"><span>Jinja2</span><span>Python</span><span>Template Injection</span></div>
+      <a class="gh" href="writeups/super-calculator-ssti.pdf" target="_blank" rel="noopener"><span class="en">Read the writeup (Arabic PDF) ↗</span><span class="ar">اقرأ الحل كاملاً (PDF) ↗</span></a>
+    </article>
+    <article class="card wu">
+      <span class="badge">JWT</span>
+      <h3 class="ltr">Sign Here to Enter</h3>
+      <p><span class="en">The session token was signed with a weak secret. A common-passwords list revealed it, so I signed a new token with the admin role and the vault accepted it.</span><span class="ar">كان توكن الجلسة موقّعاً بمفتاح ضعيف. كشفته قائمة كلمات مرور شائعة، فوقّعت توكناً جديداً بصلاحية admin وقبلته الخزنة.</span></p>
+      <p class="rc"><b><span class="en">Root cause</span><span class="ar">السبب الجذري</span></b><span class="en">HS256 with a guessable secret instead of a long random key.</span><span class="ar">استخدام HS256 مع مفتاح يمكن تخمينه بدلاً من مفتاح عشوائي طويل.</span></p>
+      <div class="chips"><span>HS256</span><span>PyJWT</span><span>Privilege Escalation</span></div>
+      <a class="gh" href="writeups/sign-here-jwt.pdf" target="_blank" rel="noopener"><span class="en">Read the writeup (Arabic PDF) ↗</span><span class="ar">اقرأ الحل كاملاً (PDF) ↗</span></a>
+    </article>
+  </div>
+  <h3 class="grp"><span class="en">picoCTF, on Medium</span><span class="ar">تحديات picoCTF على Medium</span></h3>
+  <div class="pg pg4">
+    <article class="card mdw">
+      <span class="badge">Cryptography</span>
+      <h3 class="ltr">It is my Birthday 2</h3>
+      <p><span class="en">The site wanted two different PDFs with the same SHA-1 hash and the same last 1000 bytes. I took the SHAttered pair and appended the end of the original invite to both with a script.</span><span class="ar">طلب الموقع ملفي PDF مختلفين لهما بصمة SHA-1 نفسها وآخر 1000 بايت نفسها. أخذت ملفي SHAttered وأضفت إليهما نهاية الدعوة الأصلية بسكربت.</span></p>
+      <div class="chips"><span>SHA-1 collision</span><span>Python</span></div>
+      <a class="gh" href="https://m3wiya.medium.com/picoctf-it-is-my-birthday-2-61fac448863c" target="_blank" rel="noopener"><span class="en">Read on Medium ↗</span><span class="ar">اقرأ على Medium ↗</span></a>
+    </article>
+    <article class="card mdw">
+      <span class="badge">Cryptography</span>
+      <h3 class="ltr">HideToSee</h3>
+      <p><span class="en">The image was hiding a file. steghide extracted encrypted.txt, the text turned out to be Atbash, and I built a small tool to decrypt it.</span><span class="ar">كانت الصورة تخفي ملفاً. استخرجت <bdi>encrypted.txt</bdi> بأداة steghide، وتبيّن أن النص مشفّر بـ Atbash، فبنيت أداة صغيرة لفكّه.</span></p>
+      <div class="chips"><span>steghide</span><span>Atbash</span><span>Python</span></div>
+      <a class="gh" href="https://m3wiya.medium.com/hidetosee-picoctf-challenge-c1405bf72775" target="_blank" rel="noopener"><span class="en">Read on Medium ↗</span><span class="ar">اقرأ على Medium ↗</span></a>
+    </article>
+    <article class="card mdw">
+      <span class="badge">Cryptography</span>
+      <h3 class="ltr">Rail Fence</h3>
+      <p><span class="en">I wrote a script that tries every possible number of rails. The readable message appeared at key 4.</span><span class="ar">كتبت سكربت يجرّب كل الأعداد الممكنة للمفتاح، وظهرت الرسالة المقروءة عند المفتاح 4.</span></p>
+      <div class="chips"><span>Rail Fence</span><span>Brute force</span><span>Python</span></div>
+      <a class="gh" href="https://m3wiya.medium.com/rail-fence-challenge-d7e97bb6d21c" target="_blank" rel="noopener"><span class="en">Read on Medium ↗</span><span class="ar">اقرأ على Medium ↗</span></a>
+    </article>
+    <article class="card mdw">
+      <span class="badge">SQL Injection</span>
+      <h3 class="ltr">Startup Company</h3>
+      <p><span class="en">The amount field accepted only numbers, so I intercepted the request in Burp Suite, injected there, listed the tables and extracted the user data.</span><span class="ar">كان حقل المبلغ يقبل الأرقام فقط، فاعترضت الطلب في Burp Suite وحقنت من هناك، ثم استخرجت أسماء الجداول وبيانات المستخدمين.</span></p>
+      <div class="chips"><span>SQLite</span><span>Burp Suite</span></div>
+      <a class="gh" href="https://m3wiya.medium.com/picoctf-challeinge-d892b9b84d8c" target="_blank" rel="noopener"><span class="en">Read on Medium ↗</span><span class="ar">اقرأ على Medium ↗</span></a>
+    </article>
+  </div>
+</div></section>
 
 <style>
 .sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
@@ -416,6 +588,8 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font:13px var
     <a class="btn p" href="https://www.linkedin.com/in/moawiya-horini-b10748357/" target="_blank" rel="noopener">LinkedIn ↗</a>
     <a class="btn" href="https://github.com/m3wiya-horaini" target="_blank" rel="noopener">GitHub ↗</a>
     <a class="btn" href="https://www.instagram.com/qm_cyber_code/" target="_blank" rel="noopener">Instagram ↗</a>
+    <a class="btn en" href="cv/Moawiya-Horini-CV-en.pdf" download>Download CV ↓</a>
+    <a class="btn ar" href="cv/Moawiya-Horini-CV-ar.pdf" download>السيرة الذاتية ↓</a>
   </div>
   <div class="mails">
     <a href="mailto:moawea216@gmail.com"><span class="en">Personal</span><span class="ar">شخصي</span><b class="ltr">moawea216@gmail.com</b></a>
@@ -661,6 +835,7 @@ html[dir=rtl] .tin input:placeholder-shown{direction:rtl;text-align:left}
 #botback:hover,#botback:focus-visible{opacity:1;border-color:var(--acc)}
 #botback svg{display:block;width:100%;height:100%}
 @media(max-width:600px){#bot{width:50px;height:58px}}
+@media screen and (max-width:900px){.hero .cta{margin-bottom:40px}} /* room for m3bot */
 @media print{#bot,#botback{display:none}}
 
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;translate:none}.term .off{opacity:1!important}.term .ch.now::after{display:none}}
@@ -735,7 +910,20 @@ html[dir=rtl] .tin input:placeholder-shown{direction:rtl;text-align:left}
       }
     },{rootMargin:'0px 0px -8% 0px'});
     // #rank and #cl are observed whole: their rows are rebuilt on every language switch.
-    $$('section h2,section .sub,.a,#rank,.note,.card,.sg,.st,.side figure,#cl,.gg,.contact .cta').forEach(x=>{x.classList.add('rv');io.observe(x)});
+    $$('section h2,section .sub,.a,#rank,#wins .note,.card,.pj>*,.sg,.st,.side figure,#cl,.gg,.contact .cta').forEach(x=>{x.classList.add('rv');io.observe(x)});
+  });
+
+  /* ---- Eng4You: attack and its detection ---- */
+  safe(()=>{const t=$$('.tabs .nb');t.forEach(b=>b.addEventListener('click',()=>t.forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on})))});
+
+  /* ---- AR-PhishXAI: a preset example of the warning ---- */
+  safe(()=>{
+    const by=id=>document.getElementById(id),scan=by('scan'),why=by('why'),bait=by('bait');let t=0;
+    bait.addEventListener('click',()=>{
+      clearTimeout(t);why.hidden=true;scan.hidden=false;
+      t=setTimeout(()=>{scan.hidden=true;why.hidden=false;why.focus({preventScroll:true})},calm.matches?0:1500);
+    });
+    by('safe').addEventListener('click',()=>{why.hidden=true;bait.focus({preventScroll:true})});
   });
 
   /* ---- progress line and current section in the menu ---- */
@@ -792,12 +980,15 @@ html[dir=rtl] .tin input:placeholder-shown{direction:rtl;text-align:left}
       about:[['about me','نبذة عني'],()=>{say(txt(document.querySelector('.lead2')));$$('.facts div').forEach(d=>say(['k',txt(d.querySelector('dt'))+': '],txt(d.querySelector('dd'))));go('about')}],
       awards:[['awards','الجوائز'],()=>{$$('.a').forEach(a=>{const b=a.querySelector('b');say(['c',(b.dataset.v||b.textContent)+'  '],txt(a.querySelector('h3')))});go('wins')}],
       ctf:[['CTF rankings','ترتيب المسابقات'],()=>{$$('#rank .r').forEach(r=>{const n=r.querySelector('.n');say(txt(r.firstChild)+'  ',['c',n.dataset.v||n.textContent])});go('wins')}],
+      projects:[['projects','المشاريع'],()=>{$$('#projects .card').forEach(c=>{say(['f',txt(c.querySelector('h3'))+'  '],['c',txt(c.querySelector('.badge'))]);say(txt(q('#projects .card p')[0]))});go('projects')}],
+      writeups:[['CTF writeups','حلول تحديات CTF'],()=>{$$('.wu,.mdw').forEach(c=>say(['c',txt(c.querySelector('.badge'))+'  '],txt(c.querySelector('h3'))));go('writeups')}],
       skills:[['technical skills','المهارات التقنية'],()=>{$$('.sg').forEach(g=>say(['k',txt(g.querySelector('h3'))+': '],$$('.chips span',g).map(txt).join(', ')));go('skills')}],
       exp:[['experience','الخبرات'],()=>steps('exp')],
       teach:[['teaching & community','التدريب والعمل المجتمعي'],()=>steps('teach')],
       certs:[['certificates','الشهادات'],()=>{$$('#cl .ce').forEach(c=>say(['c',c.matches('.p')?'◇ ':'◆ '],txt(c.querySelector('b')),['k','  '+txt(c.querySelector('time'))]));go('certs')}],
       gallery:[['photos','الصور'],()=>{$$('.gi').forEach(g=>say('• '+txt(g.querySelector('b'))));go('gallery')}],
       contact:[['contact links','روابط التواصل'],()=>{link('LinkedIn','#contact .cta a:nth-child(1)');link('GitHub','#contact .cta a:nth-child(2)');link('Instagram','#contact .cta a:nth-child(3)');$$('.mails a').forEach((a,i)=>link('Email','.mails a[href="'+a.getAttribute('href')+'"]'));go('contact')}],
+      cv:[['download my CV','تحميل السيرة الذاتية'],()=>{const s=q('.hero .cta a[download]')[0],a=mk('a','',txt(s));a.href=s.href;a.download='';say(['k','CV  ']).append(a)}],
       lang:[['switch language','تبديل اللغة'],()=>{document.getElementById('lang').click();say(['c','✓ '],ar()?'العربية':'English')}],
       bot:[['show or hide m3bot','إظهار أو إخفاء m3bot'],()=>{document.dispatchEvent(new Event('bot'));say(['c','✓ m3bot'])}],
       clear:[['back to profile','رجوع للملف'],()=>{out.replaceChildren();out.hidden=true;pre.hidden=false}],
@@ -805,7 +996,7 @@ html[dir=rtl] .tin input:placeholder-shown{direction:rtl;text-align:left}
       cat:[null,a=>{const f=Object.prototype.hasOwnProperty.call(files,a)&&files[a];f?C[f][1]():say(['e',a?`cat: ${a}: No such file or directory`:'usage: cat <file>'])}],
       sudo:[null,()=>say(['e','visitor is not in the sudoers file.'])]
     };
-    const files={'profile.json':'clear','about.md':'about','achievements.log':'awards','experience.log':'exp','teaching.md':'teach','skills/':'skills','certs/':'certs','gallery/':'gallery','contact.sh':'contact'};
+    const files={'profile.json':'clear','about.md':'about','achievements.log':'awards','projects/':'projects','writeups/':'writeups','experience.log':'exp','teaching.md':'teach','skills/':'skills','certs/':'certs','gallery/':'gallery','contact.sh':'contact','cv.pdf':'cv'};
     const same={id:'whoami',home:'clear',rank:'ctf',experience:'exp',teaching:'teach','./contact.sh':'contact',email:'contact','?':'help'};
     const past=[];let at=0;
     const run=raw=>{
@@ -1075,6 +1266,8 @@ html[dir=rtl] .tin input:placeholder-shown{direction:rtl;text-align:left}
       top:['Hi, I am m3bot. Scroll, I will come along!','أهلاً، أنا m3bot. مرّر الصفحة وأنا معك!'],
       about:['This is Moawiya!','هذا معاوية!'],
       wins:['1st nationally at PCSAI 2026 🏆','المركز الأول وطنياً في PCSAI 2026 🏆'],
+      projects:['Tap the suspicious link and see','اضغط الرابط المشبوه وشاهد'],
+      writeups:['How the flags were captured','هكذا انحلّت التحديات'],
       skills:['Pick a skill and it lights up','اختر أي مهارة وستضيء'],
       exp:['Training and volunteer work','التدريب المهني والعمل التطوعي'],
       teach:['Keep scrolling, the line draws itself','كمّل تمرير، الخط يرسم نفسه'],
@@ -1086,8 +1279,8 @@ html[dir=rtl] .tin input:placeholder-shown{direction:rtl;text-align:left}
     const extra=[['Type help in the terminal at the top','اكتب help في التيرمنال بالأعلى'],['Wheee!','يا سلام!'],['Click the 3D network and watch','اضغط على الشبكة بالأعلى وراقبها'],['Beep boop','بيب بوب']];
 
     // Places with free space above them: [selector, position along the edge, phone?]
-    const spots=[['.term',.86,0,1],['.ab .ph',.8,0,1],['.aw',.93,0],['#rank .r',.95,0,1],['.sk',.93,0],['#exp .tl',.93,0],['.side figure',.85,0],['.cg',.93,0],['.gg',.93,0],['footer',.9,0,1],
-      ...['wins','skills','exp','teach','certs','gallery'].map(s=>['#'+s+' h2',.93,1])];
+    const spots=[['.term',.86,0,1],['.ab .ph',.8,0,1],['.aw',.93,0],['#rank .r',.95,0,1],['#projects .feat',.93,0],['#try .bar',.9,1],['#hunt .bar',.9,1],['.pj figure .bar',.9,1],['.pg3',.93,0],['.sk',.93,0],['#exp .tl',.93,0],['.side figure',.85,0],['.cg',.93,0],['.gg',.93,0],['footer',.9,0,1],
+      ...['wins','projects','writeups','skills','exp','teach','certs','gallery'].map(s=>['#'+s+' h2',.93,1])];
     const phone=()=>innerWidth<=900;
     // offsetTop ignores the reveal and tilt transforms, so the bot lands where the card will end up.
     const place=([sel,f,inner,both])=>{
