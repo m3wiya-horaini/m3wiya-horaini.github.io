@@ -733,7 +733,8 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font:13px var
     // keep the address in step, so a copied link opens in the language on screen
     try{const u=new URL(location.href);
       if(root.lang==='ar')u.searchParams.set('lang','ar');else u.searchParams.delete('lang');
-      history.replaceState(history.state,'',u)}catch(e){}
+      history.replaceState(history.state,'',u);
+    }catch(e){/* a sandboxed or embedded copy may refuse this; the language has already changed */}
   });
 
   const nav=document.getElementById('nav'),menu=document.getElementById('menu');
