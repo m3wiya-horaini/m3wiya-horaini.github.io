@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>M3wiya portfolio</title>
+<title>Moawiya Horini | معاوية هريني — Cybersecurity Portfolio</title>
 <meta name="claude:search" content="A personal portfolio page for a cybersecurity student and CTF player, styled like a dark terminal with phosphor-green text and a 3D network globe. Visitors read about awards and CTF rankings, skills, experience, teaching, certifications and contact links, and can switch the whole page between English and Arabic. Also known as a hacker-style resume, developer portfolio or personal homepage.">
 <meta name="description" content="Moawiya Horini (its_m3wiya) — cybersecurity student at Hebron University: CTF player, builder of AI-driven security tools and Arabic cybersecurity trainer.">
 <meta property="og:title" content="Moawiya Horini — Cybersecurity Portfolio">
@@ -15,6 +15,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Moawiya Horini — Cybersecurity Portfolio">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://m3wiya-horaini.github.io/">
+<link rel="alternate" hreflang="ar" href="https://m3wiya-horaini.github.io/?lang=ar">
+<link rel="alternate" hreflang="x-default" href="https://m3wiya-horaini.github.io/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://m3wiya-horaini.github.io/","inLanguage":["en","ar"],"mainEntity":{"@type":"Person","name":"Moawiya Horini","alternateName":["معاوية هريني","its_m3wiya"],"url":"https://m3wiya-horaini.github.io/","image":"https://m3wiya-horaini.github.io/photo.jpg","description":"Cybersecurity student at Hebron University: CTF player, builder of AI-driven security tools and Arabic cybersecurity trainer.","affiliation":{"@type":"CollegeOrUniversity","name":"Hebron University"},"homeLocation":{"@type":"Place","name":"Hebron, Palestine"},"knowsLanguage":["ar","en"],"sameAs":["https://www.linkedin.com/in/moawiya-horini-b10748357/","https://github.com/m3wiya-horaini","https://medium.com/@m3wiya"]}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070b09'/%3E%3Cpath d='M8 10l6 6-6 6' stroke='%233dfc8b' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M16 23h8' stroke='%233dfc8b' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -722,8 +726,15 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font:13px var
   };
   let saved='en';
   try{saved=localStorage.getItem('lang')||'en'}catch(e){}
-  set(saved);
-  document.getElementById('lang').addEventListener('click',()=>set(root.lang==='ar'?'en':'ar'));
+  const asked=new URLSearchParams(location.search).get('lang');
+  set(asked==='ar'||asked==='en'?asked:saved);
+  document.getElementById('lang').addEventListener('click',()=>{
+    set(root.lang==='ar'?'en':'ar');
+    // keep the address in step, so a copied link opens in the language on screen
+    try{const u=new URL(location.href);
+      if(root.lang==='ar')u.searchParams.set('lang','ar');else u.searchParams.delete('lang');
+      history.replaceState(history.state,'',u)}catch(e){}
+  });
 
   const nav=document.getElementById('nav'),menu=document.getElementById('menu');
   menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
